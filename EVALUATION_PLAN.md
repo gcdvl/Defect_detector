@@ -35,3 +35,4 @@ PatchCore wins only if ALL are true:
 ## Changes
 Any change after test results are seen is logged here with date and reason,
 and both old and new results are reported.
+Added before any result: autoencoder encoder channels 32, 64, 128, 128; decoder mirrors it; sigmoid output.
