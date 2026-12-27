@@ -1,0 +1,29 @@
+{
+  "category": "bottle",
+  "image_auroc": 1.0,
+  "pixel_auroc": 0.9777125954896735,
+  "pixel_ap": 0.7411771981258777,
+  "far_at_95_recall": {
+    "false_alarm_rate": 0.0,
+    "actual_recall": 0.9523809523809523,
+    "threshold": 2.3027572631835938,
+    "n_good": 20,
+    "n_defect": 63
+  },
+  "deployable_threshold": {
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "threshold": 1.6672982944999999,
+    "n_good": 20,
+    "n_defect": 63,
+    "tp": 63,
+    "fp": 0,
+    "tn": 20,
+    "fn": 0
+  },
+  "inference_time_sec": {
+    "median": 0.08937629999127239,
+    "n_warmup": 5,
+    "n_timed": 83
+  }
+}

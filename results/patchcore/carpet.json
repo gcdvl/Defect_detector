@@ -1,0 +1,29 @@
+{
+  "category": "carpet",
+  "image_auroc": 0.9815409309791332,
+  "pixel_auroc": 0.9879122384397212,
+  "pixel_ap": 0.5897135147130892,
+  "far_at_95_recall": {
+    "false_alarm_rate": 0.07142857142857142,
+    "actual_recall": 0.9550561797752809,
+    "threshold": 1.5703614950180054,
+    "n_good": 28,
+    "n_defect": 89
+  },
+  "deployable_threshold": {
+    "recall": 0.9887640449438202,
+    "false_alarm_rate": 0.2857142857142857,
+    "threshold": 1.4129716724999999,
+    "n_good": 28,
+    "n_defect": 89,
+    "tp": 88,
+    "fp": 8,
+    "tn": 20,
+    "fn": 1
+  },
+  "inference_time_sec": {
+    "median": 0.11105579999275506,
+    "n_warmup": 5,
+    "n_timed": 117
+  }
+}
