@@ -23,6 +23,19 @@ Full metrics, 95% Wilson confidence intervals, and the success rule verdict are 
 ![PatchCore carpet missed defect example](docs/example-missed.png)
 *Miss: the one `carpet` miss (`metal_contamination/000.png`), a thin faint sliver with no noticeable heatmap response.*
 
+## Demo
+
+![Local Gradio demo screenshot](docs/demo.png)
+
+A local Gradio page: pick a category, upload or choose an image, and see the heatmap, score and verdict. The slider changes only the live verdict, not the reported results. It works only for images like the chosen MVTec category.
+
+Run the PatchCore train and evaluate steps first (the memory banks are not in the repo), then start the demo in PowerShell (opens at `http://127.0.0.1:7860`):
+
+```powershell
+pip install -r requirements-demo.txt
+python app.py
+```
+
 ## How It Works
 
 - **Autoencoder** (`defect/autoencoder.py`): 4 downsampling/upsampling conv layers (channels 32, 64, 128, 128, sigmoid output) trained with MSE loss, Adam (lr 0.001), batch size 16, max 50 epochs, and early stopping after 5 epochs without lower validation loss. The heatmap is per-pixel squared error averaged over RGB and smoothed with Gaussian sigma 4; the image score is the heatmap maximum.
@@ -65,11 +78,13 @@ python scripts/make_report.py
 ## Project Layout
 
 - `EVALUATION_PLAN.md` — fixed evaluation protocol and success criteria
+- `app.py` — local Gradio demo for PatchCore
+- `requirements-demo.txt` — Gradio dependency for the local demo
 - `defect/` — `data.py`, `metrics.py`, `autoencoder.py`, `patchcore.py`
 - `scripts/` — `check_data.py`, `train_ae.py`, `evaluate_ae.py`, `train_patchcore.py`, `evaluate_patchcore.py`, `make_heatmaps.py`, `make_report.py`
-- `tests/` — unit tests for data, metrics, autoencoder, and PatchCore
+- `tests/` — unit tests for data, metrics, autoencoder, PatchCore, and the demo (`test_app.py`)
 - `results/` — `REPORT.md`, `HEATMAP_NOTES.md`, `ae/`, and `patchcore/`
-- `docs/` — example overlay images
+- `docs/` — example overlay images and demo screenshot
 
 ## Limitations
 
@@ -80,4 +95,4 @@ python scripts/make_report.py
 
 ## Dataset Credit
 
-Uses the MVTec AD dataset (Bergmann et al., "MVTec AD", CVPR 2019), licensed under CC BY-NC-SA 4.0. The full dataset is not included in this repository; the two images in `docs/` are adapted from it (resized, cropped, heatmap added) under CC BY-NC-SA 4.0.
+Uses the MVTec AD dataset (Bergmann et al., "MVTec AD", CVPR 2019), licensed under CC BY-NC-SA 4.0. The full dataset is not included in this repository; the images in `docs/` are adapted from it (resized, cropped, heatmap added), and the demo screenshot also shows MVTec AD images, under CC BY-NC-SA 4.0.
