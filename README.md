@@ -1,0 +1,83 @@
+# DefectDetector
+
+Finds defects in product photos after training only on good images, and shows where they are with a heatmap. This repository compares a convolutional autoencoder and a simplified PatchCore model on three MVTec AD categories (`bottle`, `carpet`, `transistor`) using an evaluation plan written before any model was built. PatchCore meets all three criteria in [EVALUATION_PLAN.md](EVALUATION_PLAN.md), reaching 0.9922 mean image AUROC versus 0.5899 for the autoencoder with 0.1111 s max median CPU inference time.
+
+## Results
+
+| Category | Model | Image AUROC | Pixel AUROC | Detections | False Alarms | Median Inference (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| bottle | Autoencoder | 0.6921 | 0.6522 | 30/63 (47.6%, [35.8%, 59.7%]) | 0/20 (0.0%, [0.0%, 16.1%]) | 9.63 |
+| bottle | PatchCore | 1.0000 | 0.9777 | 63/63 (100.0%, [94.3%, 100.0%]) | 0/20 (0.0%, [0.0%, 16.1%]) | 89.38 |
+| carpet | Autoencoder | 0.5654 | 0.7437 | 32/89 (36.0%, [26.8%, 46.3%]) | 9/28 (32.1%, [17.9%, 50.7%]) | 10.01 |
+| carpet | PatchCore | 0.9815 | 0.9879 | 88/89 (98.9%, [93.9%, 99.8%]) | 8/28 (28.6%, [15.3%, 47.1%]) | 111.06 |
+| transistor | Autoencoder | 0.5121 | 0.6194 | 4/40 (10.0%, [4.0%, 23.1%]) | 1/60 (1.7%, [0.3%, 8.9%]) | 9.41 |
+| transistor | PatchCore | 0.9950 | 0.9654 | 40/40 (100.0%, [91.2%, 100.0%]) | 4/60 (6.7%, [2.6%, 15.9%]) | 87.61 |
+
+Full metrics, 95% Wilson confidence intervals, and the success rule verdict are in [results/REPORT.md](results/REPORT.md).
+
+## Examples
+
+![PatchCore bottle detection example](docs/example-detected.png)
+*Success: PatchCore on `bottle` (`broken_small/003.png`) correctly flags the defect.*
+
+![PatchCore carpet missed defect example](docs/example-missed.png)
+*Miss: the one `carpet` miss (`metal_contamination/000.png`), a thin faint sliver with no noticeable heatmap response.*
+
+## How It Works
+
+- **Autoencoder** (`defect/autoencoder.py`): 4 downsampling/upsampling conv layers (channels 32, 64, 128, 128, sigmoid output) trained with MSE loss, Adam (lr 0.001), batch size 16, max 50 epochs, and early stopping after 5 epochs without lower validation loss. The heatmap is per-pixel squared error averaged over RGB and smoothed with Gaussian sigma 4; the image score is the heatmap maximum.
+- **Simplified PatchCore** (`defect/patchcore.py`): frozen ImageNet ResNet-18 (`layer2` + bilinearly upsampled `layer3`), 3x3 average pooling, and a 10% greedy k-center coreset built from training patches only (no score reweighting). The heatmap is the nearest-patch Euclidean distance upsampled to 224x224 and smoothed with Gaussian sigma 4; the image score is the heatmap maximum.
+
+## Evaluation Rules
+
+- [EVALUATION_PLAN.md](EVALUATION_PLAN.md) was written before any model existed.
+- Models are trained and validated on `train/good` images only (80/20 split, seed 42).
+- Test images are used only for final scoring; the deployable threshold is fixed at the 95th percentile of validation image scores with no tuning on test data.
+
+## Setup and Reproduce
+
+Tested on Windows 11, Python 3.14, CPU only.
+
+PowerShell:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Place MVTec AD under `data/mvtec/{bottle,carpet,transistor}/`, then run in PowerShell:
+
+```powershell
+python -m pytest -q
+python scripts/check_data.py
+
+foreach ($cat in @("bottle", "carpet", "transistor")) {
+  python scripts/train_ae.py --category $cat
+  python scripts/evaluate_ae.py --category $cat
+  python scripts/train_patchcore.py --category $cat
+  python scripts/evaluate_patchcore.py --category $cat
+}
+
+python scripts/make_heatmaps.py
+python scripts/make_report.py
+```
+
+## Project Layout
+
+- `EVALUATION_PLAN.md` — fixed evaluation protocol and success criteria
+- `defect/` — `data.py`, `metrics.py`, `autoencoder.py`, `patchcore.py`
+- `scripts/` — `check_data.py`, `train_ae.py`, `evaluate_ae.py`, `train_patchcore.py`, `evaluate_patchcore.py`, `make_heatmaps.py`, `make_report.py`
+- `tests/` — unit tests for data, metrics, autoencoder, and PatchCore
+- `results/` — `REPORT.md`, `HEATMAP_NOTES.md`, `ae/`, and `patchcore/`
+- `docs/` — example overlay images
+
+## Limitations
+
+- **Carpet false alarms**: PatchCore had 28.6% (8/28) false alarms on `carpet` at the validation-only deployable threshold, versus 7.1% at 95% recall (descriptive, using test labels).
+- **Autoencoder 50-epoch cap**: All three categories hit the 50-epoch limit without early stopping, so the autoencoder may be under-trained.
+- **Simplified PatchCore**: Uses frozen ResNet-18 features and a 10% coreset without neighborhood score reweighting.
+- **Small test counts and resolution**: Test sets have 20–60 good and 40–89 defect images per category, and inputs are resized to 256x256 and center-cropped to 224x224.
+
+## Dataset Credit
+
+Uses the MVTec AD dataset (Bergmann et al., "MVTec AD", CVPR 2019), licensed under CC BY-NC-SA 4.0. The full dataset is not included in this repository; the two images in `docs/` are adapted from it (resized, cropped, heatmap added) under CC BY-NC-SA 4.0.
