@@ -41,23 +41,56 @@ def _load_val_scores(val_scores_path: Path) -> list[float]:
     return scores
 
 
-def evaluate(category: str, out_root: Path) -> dict:
+def load_memory_bank(bank_path: Path, resize: int, crop: int, device: torch.device) -> torch.Tensor:
+    """Load saved memory bank and verify its resize/crop matches evaluation settings."""
+    if not bank_path.is_file():
+        raise FileNotFoundError(f"Missing memory bank: {bank_path}")
+    loaded = torch.load(bank_path, map_location=device, weights_only=True)
+    if isinstance(loaded, dict) and "memory_bank" in loaded:
+        bank_resize = int(loaded["resize"])
+        bank_crop = int(loaded["crop"])
+        memory_bank = loaded["memory_bank"]
+    elif isinstance(loaded, torch.Tensor):
+        # Old v1 banks without metadata were built at 256/224.
+        bank_resize = 256
+        bank_crop = 224
+        memory_bank = loaded
+    else:
+        raise ValueError(f"Unrecognized memory bank format in {bank_path}")
+
+    if (resize, crop) != (bank_resize, bank_crop):
+        raise ValueError(
+            f"Size mismatch: evaluation (--resize {resize}, --crop {crop}) does not match "
+            f"memory bank (resize={bank_resize}, crop={bank_crop}) in {bank_path}."
+        )
+    return memory_bank
+
+
+def evaluate(category: str, out_root: Path, resize: int = 256, crop: int = 224) -> dict:
+    if (resize, crop) != (256, 224) and out_root.resolve() == Path("outputs/patchcore").resolve():
+        raise ValueError(
+            "Refusing to evaluate non-256/224 run in v1 directory outputs/patchcore. "
+            "Pass a separate --out directory (e.g. outputs/patchcore_v2/input336)."
+        )
     out_dir = out_root / category
     bank_path = out_dir / "memory_bank.pt"
     val_scores_path = out_dir / "val_scores.csv"
 
-    if not bank_path.is_file():
-        raise FileNotFoundError(f"Missing memory bank: {bank_path}")
-
     device = torch.device("cpu")
+    memory_bank = load_memory_bank(bank_path, resize=resize, crop=crop, device=device)
     extractor = PatchCoreExtractor(pretrained=True).to(device)
-    memory_bank = torch.load(bank_path, map_location=device, weights_only=True)
 
     val_scores = _load_val_scores(val_scores_path)
     dep_thresh = deployable_threshold(val_scores)
 
     test_samples = list_test_samples(DATA_ROOT, category)
-    test_ds = MVTecDataset(test_samples)
+    test_ds = MVTecDataset(
+        test_samples,
+        image_size=resize,
+        crop_size=crop,
+        mask_image_size=256,
+        mask_crop_size=224,
+    )
 
     # Warm-up on CPU (batch size 1, image tensor -> heatmap, excluding disk loading).
     n_warmup = min(N_WARMUP, len(test_ds))
@@ -100,6 +133,8 @@ def evaluate(category: str, out_root: Path) -> dict:
 
     metrics = {
         "category": category,
+        "resize": resize,
+        "crop": crop,
         "image_auroc": image_auroc(labels, scores),
         "pixel_auroc": pixel_auroc(masks_arr, heatmaps_arr),
         "pixel_ap": pixel_ap(masks_arr, heatmaps_arr),
@@ -123,8 +158,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate PatchCore on MVTec AD.")
     parser.add_argument("--category", required=True, help="MVTec category (e.g. bottle, carpet, transistor)")
     parser.add_argument("--out", type=Path, default=Path("outputs/patchcore"), help="Output directory (default: outputs/patchcore)")
+    parser.add_argument("--resize", type=int, default=256, help="Input image resize size (default: 256)")
+    parser.add_argument("--crop", type=int, default=224, help="Input image center crop size (default: 224)")
     args = parser.parse_args()
-    evaluate(args.category, args.out)
+    evaluate(args.category, args.out, resize=args.resize, crop=args.crop)
 
 
 if __name__ == "__main__":

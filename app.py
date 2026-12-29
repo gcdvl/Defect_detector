@@ -15,6 +15,7 @@ from PIL import Image
 
 from defect.data import MVTecDataset, Sample
 from defect.patchcore import PatchCoreExtractor, compute_heatmap, score_image
+from scripts.evaluate_patchcore import load_memory_bank
 
 CATEGORIES = ("bottle", "carpet", "transistor")
 DATA_ROOT = Path("data/mvtec")
@@ -34,8 +35,6 @@ def _load_category_assets(category: str) -> dict[str, object]:
     threshold = float(res_data["deployable_threshold"]["threshold"])
 
     bank_path = PATCHCORE_OUT_ROOT / category / "memory_bank.pt"
-    if not bank_path.is_file():
-        raise FileNotFoundError(f"Missing PatchCore memory bank: {bank_path}")
 
     heatmaps_path = PATCHCORE_OUT_ROOT / category / "heatmaps.npy"
     if not heatmaps_path.is_file():
@@ -46,7 +45,7 @@ def _load_category_assets(category: str) -> dict[str, object]:
 
     import torch
 
-    memory_bank = torch.load(bank_path, map_location="cpu", weights_only=True)
+    memory_bank = load_memory_bank(bank_path, resize=256, crop=224, device=torch.device("cpu"))
     return {
         "threshold": threshold,
         "memory_bank": memory_bank,

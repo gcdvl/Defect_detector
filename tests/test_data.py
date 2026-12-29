@@ -134,3 +134,32 @@ def test_missing_mask_and_missing_folder_raise(tmp_path: Path) -> None:
     missing_mask.unlink()
     with pytest.raises(FileNotFoundError, match="Missing ground truth mask"):
         list_test_samples(root, "widget")
+
+
+def test_separate_image_and_mask_sizes_and_grayscale_to_rgb(tmp_path: Path) -> None:
+    root = _make_fake_mvtec(tmp_path, n_train=2)
+    # Save a grayscale ("L") test image to verify conversion to 3-channel RGB
+    gray_path = root / "widget" / "test" / "good" / "000.png"
+    Image.fromarray(np.full((64, 64), 128, dtype=np.uint8), mode="L").save(gray_path)
+
+    test_samples = list_test_samples(root, "widget")
+
+    # Defaults remain 256 / 224 for both image and mask
+    ds_default = MVTecDataset(test_samples)
+    assert ds_default.image_size == 256 and ds_default.crop_size == 224
+    assert ds_default.mask_image_size == 256 and ds_default.mask_crop_size == 224
+    assert ds_default[0]["image"].shape == (3, 224, 224)
+    assert ds_default[0]["mask"].shape == (1, 224, 224)
+
+    # Separate 384/336 image size with 256/224 mask size
+    ds_v2 = MVTecDataset(
+        test_samples,
+        image_size=384,
+        crop_size=336,
+        mask_image_size=256,
+        mask_crop_size=224,
+    )
+    defect_item = next(ds_v2[i] for i in range(len(ds_v2)) if ds_v2[i]["label"] == 1)
+    assert ds_v2[0]["image"].shape == (3, 336, 336)
+    assert defect_item["image"].shape == (3, 336, 336)
+    assert defect_item["mask"].shape == (1, 224, 224)

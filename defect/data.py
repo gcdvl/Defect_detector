@@ -133,10 +133,14 @@ class MVTecDataset(Dataset):
         samples: Sequence[Sample],
         image_size: int = 256,
         crop_size: int = 224,
+        mask_image_size: int | None = None,
+        mask_crop_size: int | None = None,
     ) -> None:
         self.samples = list(samples)
         self.image_size = image_size
         self.crop_size = crop_size
+        self.mask_image_size = image_size if mask_image_size is None else mask_image_size
+        self.mask_crop_size = crop_size if mask_crop_size is None else mask_crop_size
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -154,16 +158,16 @@ class MVTecDataset(Dataset):
 
     def _transform_mask(self, mask_path: Path | None) -> torch.Tensor:
         if mask_path is None:
-            return torch.zeros((1, self.crop_size, self.crop_size), dtype=torch.float32)
+            return torch.zeros((1, self.mask_crop_size, self.mask_crop_size), dtype=torch.float32)
 
         with Image.open(mask_path) as mask_img:
             gray = mask_img.convert("L")
             resized = TF.resize(
                 gray,
-                [self.image_size, self.image_size],
+                [self.mask_image_size, self.mask_image_size],
                 interpolation=InterpolationMode.NEAREST,
             )
-            cropped = TF.center_crop(resized, [self.crop_size, self.crop_size])
+            cropped = TF.center_crop(resized, [self.mask_crop_size, self.mask_crop_size])
             tensor = TF.pil_to_tensor(cropped)
             return (tensor > 0).to(torch.float32)
 
@@ -187,13 +191,33 @@ def build_datasets(
     seed: int = 42,
     image_size: int = 256,
     crop_size: int = 224,
+    mask_image_size: int | None = None,
+    mask_crop_size: int | None = None,
 ) -> tuple[MVTecDataset, MVTecDataset, MVTecDataset]:
     """Build (train, val, test) MVTecDataset instances for a category."""
     train_all = list_train_samples(root, category)
     train_samples, val_samples = split_train_val(train_all, val_ratio=val_ratio, seed=seed)
     test_samples = list_test_samples(root, category)
     return (
-        MVTecDataset(train_samples, image_size=image_size, crop_size=crop_size),
-        MVTecDataset(val_samples, image_size=image_size, crop_size=crop_size),
-        MVTecDataset(test_samples, image_size=image_size, crop_size=crop_size),
+        MVTecDataset(
+            train_samples,
+            image_size=image_size,
+            crop_size=crop_size,
+            mask_image_size=mask_image_size,
+            mask_crop_size=mask_crop_size,
+        ),
+        MVTecDataset(
+            val_samples,
+            image_size=image_size,
+            crop_size=crop_size,
+            mask_image_size=mask_image_size,
+            mask_crop_size=mask_crop_size,
+        ),
+        MVTecDataset(
+            test_samples,
+            image_size=image_size,
+            crop_size=crop_size,
+            mask_image_size=mask_image_size,
+            mask_crop_size=mask_crop_size,
+        ),
     )
