@@ -1,0 +1,31 @@
+{
+  "category": "grid",
+  "resize": 384,
+  "crop": 336,
+  "image_auroc": 0.9573934837092731,
+  "pixel_auroc": 0.9887379011426898,
+  "pixel_ap": 0.434661357719908,
+  "far_at_95_recall": {
+    "false_alarm_rate": 0.2857142857142857,
+    "actual_recall": 0.9649122807017544,
+    "threshold": 1.971480131149292,
+    "n_good": 21,
+    "n_defect": 57
+  },
+  "deployable_threshold": {
+    "recall": 0.7368421052631579,
+    "false_alarm_rate": 0.0,
+    "threshold": 2.1941072459999997,
+    "n_good": 21,
+    "n_defect": 57,
+    "tp": 42,
+    "fp": 0,
+    "tn": 21,
+    "fn": 15
+  },
+  "inference_time_sec": {
+    "median": 0.4018433500023093,
+    "n_warmup": 5,
+    "n_timed": 78
+  }
+}

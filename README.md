@@ -15,6 +15,22 @@ Finds defects in product photos after training only on good images, and shows wh
 
 Full metrics, 95% Wilson confidence intervals, and the success rule verdict are in [results/REPORT.md](results/REPORT.md).
 
+## v2: Does a Larger Input Help?
+
+The rules were committed in [EVALUATION_PLAN_V2.md](EVALUATION_PLAN_V2.md) before any v2 code. Only the PatchCore input size changed (224 to 336 px). It was tested on two new categories.
+
+| Category | AUROC at 224 | AUROC at 336 | Difference (95% bootstrap interval) | Detections | False alarms |
+|---|---:|---:|---:|---:|---:|
+| screw | 0.9637 | 0.9816 | +0.0178 [-0.0031, +0.0426] | 100 to 111 of 119 | 2 to 1 of 41 |
+| grid | 0.9173 | 0.9574 | +0.0401 [-0.0058, +0.0936] | 47 to 42 of 57 | 0 to 0 of 21 |
+
+- **Verdict:** 336 px meets the pre-set win rule, but both intervals include 0, so the gain is uncertain.
+- **Not better everywhere:** grid detections fell at the saved threshold. In exploratory runs, AUROC fell on carpet (0.9815 to 0.9763) and transistor (0.9950 to 0.9779).
+- **Carpet miss:** the defect missed at 224 px is detected at 336 px, but total carpet misses rose from 1 to 6.
+- **Cost:** inference is about 4 times slower (0.40 to 0.51 s per image on screw and grid).
+
+Full report: [results/patchcore_v2/REPORT_V2.md](results/patchcore_v2/REPORT_V2.md).
+
 ## Examples
 
 ![PatchCore bottle detection example](docs/example-detected.png)
@@ -78,6 +94,8 @@ python scripts/make_report.py
 ## Project Layout
 
 - `EVALUATION_PLAN.md` — fixed evaluation protocol and success criteria
+- `EVALUATION_PLAN_V2.md` — input-size experiment plan
+- `scripts/compare_v2.py` and `results/patchcore_v2/` — v2 comparison and results
 - `app.py` — local Gradio demo for PatchCore
 - `requirements-demo.txt` — Gradio dependency for the local demo
 - `defect/` — `data.py`, `metrics.py`, `autoencoder.py`, `patchcore.py`

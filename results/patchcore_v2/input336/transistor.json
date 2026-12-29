@@ -1,0 +1,31 @@
+{
+  "category": "transistor",
+  "resize": 384,
+  "crop": 336,
+  "image_auroc": 0.9779166666666665,
+  "pixel_auroc": 0.9243319717502796,
+  "pixel_ap": 0.5635217427893917,
+  "far_at_95_recall": {
+    "false_alarm_rate": 0.0,
+    "actual_recall": 0.95,
+    "threshold": 2.5610947608947754,
+    "n_good": 60,
+    "n_defect": 40
+  },
+  "deployable_threshold": {
+    "recall": 0.95,
+    "false_alarm_rate": 0.05,
+    "threshold": 2.440740614,
+    "n_good": 60,
+    "n_defect": 40,
+    "tp": 38,
+    "fp": 3,
+    "tn": 57,
+    "fn": 2
+  },
+  "inference_time_sec": {
+    "median": 0.314961249998305,
+    "n_warmup": 5,
+    "n_timed": 100
+  }
+}

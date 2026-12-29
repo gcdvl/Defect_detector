@@ -1,0 +1,31 @@
+{
+  "category": "screw",
+  "resize": 256,
+  "crop": 224,
+  "image_auroc": 0.9637220741955318,
+  "pixel_auroc": 0.9900552622938477,
+  "pixel_ap": 0.3267021527024775,
+  "far_at_95_recall": {
+    "false_alarm_rate": 0.24390243902439024,
+    "actual_recall": 0.957983193277311,
+    "threshold": 1.712536096572876,
+    "n_good": 41,
+    "n_defect": 119
+  },
+  "deployable_threshold": {
+    "recall": 0.8403361344537815,
+    "false_alarm_rate": 0.04878048780487805,
+    "threshold": 1.8672570729999998,
+    "n_good": 41,
+    "n_defect": 119,
+    "tp": 100,
+    "fp": 2,
+    "tn": 39,
+    "fn": 19
+  },
+  "inference_time_sec": {
+    "median": 0.12695260002510622,
+    "n_warmup": 5,
+    "n_timed": 160
+  }
+}
