@@ -1,4 +1,4 @@
-# DefectDetector
+# Defect-Detector
 
 Finds defects in product photos after training only on good images, and shows where they are with a heatmap. This repository compares a convolutional autoencoder and a simplified PatchCore model on three MVTec AD categories (`bottle`, `carpet`, `transistor`) using an evaluation plan written before any model was built. PatchCore meets all three criteria in [EVALUATION_PLAN.md](EVALUATION_PLAN.md), reaching 0.9922 mean image AUROC versus 0.5899 for the autoencoder with 0.1111 s max median CPU inference time.
 
