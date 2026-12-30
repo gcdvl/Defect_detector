@@ -31,6 +31,23 @@ The rules were committed in [EVALUATION_PLAN_V2.md](EVALUATION_PLAN_V2.md) befor
 
 Full report: [results/patchcore_v2/REPORT_V2.md](results/patchcore_v2/REPORT_V2.md).
 
+## v3: Can It Learn a New Product From 40 Photos?
+
+The rules were committed in [EVALUATION_PLAN_V3.md](EVALUATION_PLAN_V3.md) before the test. The app's "Add a product" feature learned `hazelnut`, a category not used before, from 40 random good photos. This was repeated with 5 different random picks.
+
+| Metric | Mean | Min | Max | Rule |
+|---|---:|---:|---:|---:|
+| Image AUROC | 0.9978 | 0.9950 | 1.0000 | at least 0.90 |
+| Defects found | 95.4% | 94.3% | 97.1% | at least 80% |
+| False alarms | 1.0% | 0.0% | 2.5% | at most 20% |
+
+- **Verdict:** all three rules passed.
+- **Weak spot:** `cut` defects, with 73 of 85 found across the 5 runs.
+- **Speed:** about 1 minute to learn and 0.04 s per check on a laptop CPU.
+- **Limit:** this is one category of clean lab photos, and all 5 runs share the same test photos.
+
+Full report: [results/learn40/REPORT_V3.md](results/learn40/REPORT_V3.md).
+
 ## Examples
 
 ![PatchCore bottle detection example](docs/example-detected.png)
@@ -43,7 +60,7 @@ Full report: [results/patchcore_v2/REPORT_V2.md](results/patchcore_v2/REPORT_V2.
 
 ![Local Gradio demo screenshot](docs/demo.png)
 
-A local Gradio page: pick a category, upload or choose an image, and see the heatmap, score and verdict. The slider changes only the live verdict, not the reported results. It works only for images like the chosen MVTec category.
+A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the heatmap, score and verdict. **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
 
 Run the PatchCore train and evaluate steps first (the memory banks are not in the repo), then start the demo in PowerShell (opens at `http://127.0.0.1:7860`):
 
@@ -110,6 +127,7 @@ python scripts/make_report.py
 - **Autoencoder 50-epoch cap**: All three categories hit the 50-epoch limit without early stopping, so the autoencoder may be under-trained.
 - **Simplified PatchCore**: Uses frozen ResNet-18 features and a 10% coreset without neighborhood score reweighting.
 - **Small test counts and resolution**: Test sets have 20–60 good and 40–89 defect images per category, and inputs are resized to 256x256 and center-cropped to 224x224.
+- **Learning photos must all be good**: Even one defective photo in "Add a product" can teach the app that the defect is normal, so it may miss similar defects.
 
 ## Dataset Credit
 
