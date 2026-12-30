@@ -1,0 +1,441 @@
+{
+  "category": "hazelnut",
+  "n_photos": 40,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "product_name": "hazelnut_seed42",
+      "picked_files": [
+        "327.png",
+        "057.png",
+        "012.png",
+        "379.png",
+        "140.png",
+        "125.png",
+        "114.png",
+        "071.png",
+        "377.png",
+        "052.png",
+        "346.png",
+        "279.png",
+        "044.png",
+        "302.png",
+        "216.png",
+        "016.png",
+        "015.png",
+        "047.png",
+        "111.png",
+        "119.png",
+        "258.png",
+        "308.png",
+        "013.png",
+        "287.png",
+        "101.png",
+        "366.png",
+        "332.png",
+        "359.png",
+        "214.png",
+        "112.png",
+        "229.png",
+        "301.png",
+        "142.png",
+        "003.png",
+        "388.png",
+        "081.png",
+        "357.png",
+        "174.png",
+        "079.png",
+        "110.png"
+      ],
+      "threshold": 3.0315529227256772,
+      "image_auroc": 0.9978571428571428,
+      "threshold_eval": {
+        "recall": 0.9714285714285714,
+        "false_alarm_rate": 0.025,
+        "threshold": 3.0315529227256772,
+        "n_good": 40,
+        "n_defect": 70,
+        "tp": 68,
+        "fp": 1,
+        "tn": 39,
+        "fn": 2
+      },
+      "per_defect_type": {
+        "crack": {
+          "detected": 17,
+          "total": 18
+        },
+        "cut": {
+          "detected": 16,
+          "total": 17
+        },
+        "hole": {
+          "detected": 18,
+          "total": 18
+        },
+        "print": {
+          "detected": 17,
+          "total": 17
+        }
+      },
+      "learn_time_sec": 48.87877950002439,
+      "median_infer_sec": 0.036253250000299886
+    },
+    {
+      "seed": 43,
+      "product_name": "hazelnut_seed43",
+      "picked_files": [
+        "019.png",
+        "146.png",
+        "356.png",
+        "390.png",
+        "073.png",
+        "236.png",
+        "189.png",
+        "343.png",
+        "357.png",
+        "049.png",
+        "232.png",
+        "306.png",
+        "255.png",
+        "311.png",
+        "009.png",
+        "263.png",
+        "221.png",
+        "295.png",
+        "190.png",
+        "319.png",
+        "280.png",
+        "386.png",
+        "222.png",
+        "201.png",
+        "090.png",
+        "029.png",
+        "054.png",
+        "063.png",
+        "192.png",
+        "078.png",
+        "082.png",
+        "262.png",
+        "253.png",
+        "065.png",
+        "198.png",
+        "305.png",
+        "259.png",
+        "139.png",
+        "294.png",
+        "093.png"
+      ],
+      "threshold": 3.0018258094787593,
+      "image_auroc": 1.0,
+      "threshold_eval": {
+        "recall": 0.9571428571428572,
+        "false_alarm_rate": 0.0,
+        "threshold": 3.0018258094787593,
+        "n_good": 40,
+        "n_defect": 70,
+        "tp": 67,
+        "fp": 0,
+        "tn": 40,
+        "fn": 3
+      },
+      "per_defect_type": {
+        "crack": {
+          "detected": 18,
+          "total": 18
+        },
+        "cut": {
+          "detected": 14,
+          "total": 17
+        },
+        "hole": {
+          "detected": 18,
+          "total": 18
+        },
+        "print": {
+          "detected": 17,
+          "total": 17
+        }
+      },
+      "learn_time_sec": 52.766468600020744,
+      "median_infer_sec": 0.03615980001632124
+    },
+    {
+      "seed": 44,
+      "product_name": "hazelnut_seed44",
+      "picked_files": [
+        "209.png",
+        "266.png",
+        "277.png",
+        "359.png",
+        "059.png",
+        "090.png",
+        "194.png",
+        "115.png",
+        "148.png",
+        "014.png",
+        "291.png",
+        "004.png",
+        "051.png",
+        "080.png",
+        "263.png",
+        "352.png",
+        "155.png",
+        "355.png",
+        "324.png",
+        "193.png",
+        "302.png",
+        "207.png",
+        "353.png",
+        "343.png",
+        "166.png",
+        "183.png",
+        "037.png",
+        "173.png",
+        "144.png",
+        "316.png",
+        "081.png",
+        "057.png",
+        "261.png",
+        "035.png",
+        "301.png",
+        "048.png",
+        "138.png",
+        "161.png",
+        "055.png",
+        "320.png"
+      ],
+      "threshold": 3.0059460043907165,
+      "image_auroc": 0.9982142857142857,
+      "threshold_eval": {
+        "recall": 0.9571428571428572,
+        "false_alarm_rate": 0.0,
+        "threshold": 3.0059460043907165,
+        "n_good": 40,
+        "n_defect": 70,
+        "tp": 67,
+        "fp": 0,
+        "tn": 40,
+        "fn": 3
+      },
+      "per_defect_type": {
+        "crack": {
+          "detected": 17,
+          "total": 18
+        },
+        "cut": {
+          "detected": 15,
+          "total": 17
+        },
+        "hole": {
+          "detected": 18,
+          "total": 18
+        },
+        "print": {
+          "detected": 17,
+          "total": 17
+        }
+      },
+      "learn_time_sec": 48.711653399979696,
+      "median_infer_sec": 0.035726700007217005
+    },
+    {
+      "seed": 45,
+      "product_name": "hazelnut_seed45",
+      "picked_files": [
+        "139.png",
+        "213.png",
+        "249.png",
+        "131.png",
+        "041.png",
+        "155.png",
+        "173.png",
+        "011.png",
+        "037.png",
+        "247.png",
+        "005.png",
+        "058.png",
+        "145.png",
+        "060.png",
+        "159.png",
+        "380.png",
+        "332.png",
+        "018.png",
+        "319.png",
+        "034.png",
+        "069.png",
+        "377.png",
+        "078.png",
+        "108.png",
+        "389.png",
+        "367.png",
+        "219.png",
+        "038.png",
+        "313.png",
+        "208.png",
+        "073.png",
+        "358.png",
+        "029.png",
+        "016.png",
+        "088.png",
+        "164.png",
+        "128.png",
+        "182.png",
+        "371.png",
+        "163.png"
+      ],
+      "threshold": 3.136514949798584,
+      "image_auroc": 0.9950000000000001,
+      "threshold_eval": {
+        "recall": 0.9428571428571428,
+        "false_alarm_rate": 0.0,
+        "threshold": 3.136514949798584,
+        "n_good": 40,
+        "n_defect": 70,
+        "tp": 66,
+        "fp": 0,
+        "tn": 40,
+        "fn": 4
+      },
+      "per_defect_type": {
+        "crack": {
+          "detected": 17,
+          "total": 18
+        },
+        "cut": {
+          "detected": 14,
+          "total": 17
+        },
+        "hole": {
+          "detected": 18,
+          "total": 18
+        },
+        "print": {
+          "detected": 17,
+          "total": 17
+        }
+      },
+      "learn_time_sec": 49.12922000000253,
+      "median_infer_sec": 0.039826299995183945
+    },
+    {
+      "seed": 46,
+      "product_name": "hazelnut_seed46",
+      "picked_files": [
+        "039.png",
+        "204.png",
+        "020.png",
+        "301.png",
+        "300.png",
+        "117.png",
+        "324.png",
+        "264.png",
+        "077.png",
+        "298.png",
+        "275.png",
+        "016.png",
+        "015.png",
+        "035.png",
+        "163.png",
+        "323.png",
+        "027.png",
+        "069.png",
+        "280.png",
+        "151.png",
+        "270.png",
+        "168.png",
+        "365.png",
+        "390.png",
+        "047.png",
+        "203.png",
+        "361.png",
+        "245.png",
+        "184.png",
+        "079.png",
+        "241.png",
+        "238.png",
+        "038.png",
+        "235.png",
+        "383.png",
+        "356.png",
+        "278.png",
+        "317.png",
+        "056.png",
+        "221.png"
+      ],
+      "threshold": 3.193959188461304,
+      "image_auroc": 0.9978571428571428,
+      "threshold_eval": {
+        "recall": 0.9428571428571428,
+        "false_alarm_rate": 0.025,
+        "threshold": 3.193959188461304,
+        "n_good": 40,
+        "n_defect": 70,
+        "tp": 66,
+        "fp": 1,
+        "tn": 39,
+        "fn": 4
+      },
+      "per_defect_type": {
+        "crack": {
+          "detected": 17,
+          "total": 18
+        },
+        "cut": {
+          "detected": 14,
+          "total": 17
+        },
+        "hole": {
+          "detected": 18,
+          "total": 18
+        },
+        "print": {
+          "detected": 17,
+          "total": 17
+        }
+      },
+      "learn_time_sec": 61.3611865999992,
+      "median_infer_sec": 0.04083879999234341
+    }
+  ],
+  "summary": {
+    "image_auroc": {
+      "mean": 0.9977857142857143,
+      "min": 0.9950000000000001,
+      "max": 1.0
+    },
+    "recall": {
+      "mean": 0.9542857142857143,
+      "min": 0.9428571428571428,
+      "max": 0.9714285714285714
+    },
+    "false_alarm_rate": {
+      "mean": 0.01,
+      "min": 0.0,
+      "max": 0.025
+    },
+    "learn_time_sec": {
+      "mean": 52.169461620005315,
+      "min": 48.711653399979696,
+      "max": 61.3611865999992
+    },
+    "median_infer_sec": {
+      "mean": 0.037760970002273096,
+      "min": 0.035726700007217005,
+      "max": 0.04083879999234341
+    }
+  },
+  "rule": {
+    "auroc_pass": true,
+    "recall_pass": true,
+    "far_pass": true,
+    "passed": true
+  }
+}
