@@ -12,15 +12,21 @@ gradio = pytest.importorskip("gradio")
 
 import app as demo_app  # noqa: E402
 
-CATEGORIES = ("bottle", "carpet", "transistor")
+CATEGORIES = ("bottle", "carpet", "transistor", "screw", "grid")
+
+
+def _category_paths(category: str) -> tuple[Path, Path]:
+    if category in ("screw", "grid"):
+        return Path("outputs/patchcore_v2/input224") / category, Path("results/patchcore_v2/input224") / f"{category}.json"
+    return Path("outputs/patchcore") / category, Path("results/patchcore") / f"{category}.json"
 
 
 @pytest.mark.parametrize("category", CATEGORIES)
 def test_app_matches_saved_scores_and_verdict(category: str) -> None:
-    scores_csv = Path("outputs/patchcore") / category / "scores.csv"
-    bank_pt = Path("outputs/patchcore") / category / "memory_bank.pt"
-    heatmaps_npy = Path("outputs/patchcore") / category / "heatmaps.npy"
-    res_json = Path("results/patchcore") / f"{category}.json"
+    out_dir, res_json = _category_paths(category)
+    scores_csv = out_dir / "scores.csv"
+    bank_pt = out_dir / "memory_bank.pt"
+    heatmaps_npy = out_dir / "heatmaps.npy"
 
     if not (scores_csv.is_file() and bank_pt.is_file() and heatmaps_npy.is_file() and res_json.is_file()):
         pytest.skip(f"Missing saved PatchCore outputs/results for {category}")
@@ -58,12 +64,8 @@ def test_app_matches_saved_scores_and_verdict(category: str) -> None:
 
 
 def test_build_demo() -> None:
-    for category in CATEGORIES:
-        bank_pt = Path("outputs/patchcore") / category / "memory_bank.pt"
-        heatmaps_npy = Path("outputs/patchcore") / category / "heatmaps.npy"
-        res_json = Path("results/patchcore") / f"{category}.json"
-        if not (bank_pt.is_file() and heatmaps_npy.is_file() and res_json.is_file()):
-            pytest.skip(f"Missing saved PatchCore outputs/results for {category}")
+    if not demo_app.available_products():
+        pytest.skip("No saved PatchCore products available")
 
     demo = demo_app.build_demo()
     assert isinstance(demo, gradio.Blocks)
