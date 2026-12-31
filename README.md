@@ -4,7 +4,9 @@
 
 Upload about 40 good photos of a product, and the app learns what "good" looks like. It then checks new photos: **OK** or **DEFECT**, with a heatmap showing where. It never needs photos of defects to learn, and it runs on a laptop CPU.
 
-![Local Gradio demo screenshot](docs/demo.png)
+![Demo: the app learns a biscuit from 30 photos, then finds a chipped one](docs/demo.gif)
+
+*Learning a new product from 30 phone photos, then checking two new ones. The waiting time is shortened. These are two clear examples; see [v4](#v4-does-it-work-on-my-own-phone-photos) for all 40 test photos, including 5 false alarms.*
 
 | Test | Question | Outcome |
 |---|---|---|
@@ -94,6 +96,8 @@ Full report: [results/phone/REPORT_V4.md](results/phone/REPORT_V4.md).
 *Miss: the one `carpet` miss (`metal_contamination/000.png`), a thin faint sliver with no noticeable heatmap response.*
 
 ## Demo
+
+![Local Gradio demo screenshot](docs/demo.png)
 
 A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the heatmap, score and verdict. **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
 
