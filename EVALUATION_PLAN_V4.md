@@ -1,6 +1,6 @@
 # Evaluation Plan v4: Real Biscuits, Phone Photos
 
-Written and committed before any test photo is taken.
+Written and committed before any photo was given to the app.
 
 ## Question
 
@@ -16,7 +16,7 @@ Does "Add a product" work on a real object photographed with a phone at home?
 - Shallow surface cracks from baking are normal and count as good.
 - Damage, 10 biscuits each:
   - `big`: a clear piece is missing, about a quarter of the biscuit or more
-  - `small`: a break all the way across with the pieces kept together (5 biscuits).
+  - `small`: a break all the way across with the pieces kept together (5 biscuits), or an edge chip of about 5 mm (5 biscuits)
 
 ## Photo Setup
 
