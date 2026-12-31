@@ -334,8 +334,8 @@ def build_demo() -> gr.Blocks:
 
             with gr.Tab("Add a product"):
                 gr.Markdown(
-                    "**Note:** Photos need the same angle, distance, light, and background, "
-                    "and every learning photo must be defect-free (minimum 20 photos)."
+                    "**Photo tips:** Fix the phone in one place. Keep the same angle, distance, light and a clean, plain background. "
+                    "Wipe away crumbs and dust. Every learning photo must be defect-free (minimum 20, about 40 is better)."
                 )
                 new_name = gr.Textbox(
                     label="Product Name",

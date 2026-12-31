@@ -1,8 +1,23 @@
 # Defect-Detector
 
-Finds defects in product photos after training only on good images, and shows where they are with a heatmap. This repository compares a convolutional autoencoder and a simplified PatchCore model on three MVTec AD categories (`bottle`, `carpet`, `transistor`) using an evaluation plan written before any model was built. PatchCore meets all three criteria in [EVALUATION_PLAN.md](EVALUATION_PLAN.md), reaching 0.9922 mean image AUROC versus 0.5899 for the autoencoder with 0.1111 s max median CPU inference time.
+[![Tests](https://github.com/gcdvl/Defect_detector/actions/workflows/tests.yml/badge.svg)](https://github.com/gcdvl/Defect_detector/actions/workflows/tests.yml)
+
+Upload about 40 good photos of a product, and the app learns what "good" looks like. It then checks new photos: **OK** or **DEFECT**, with a heatmap showing where. It never needs photos of defects to learn, and it runs on a laptop CPU.
+
+![Local Gradio demo screenshot](docs/demo.png)
+
+| Test | Question | Outcome |
+|---|---|---|
+| [v1](#results) | Does PatchCore beat an autoencoder on 3 MVTec AD categories? | Yes: 0.992 vs 0.590 mean image AUROC |
+| [v2](#v2-does-a-larger-input-help) | Does a larger input help? | Rule met, but the gain is uncertain |
+| [v3](#v3-can-it-learn-a-new-product-from-40-photos) | Can it learn a new product from 40 photos? | Yes: 95.4% of defects found, 1.0% false alarms |
+| [v4](#v4-does-it-work-on-my-own-phone-photos) | Does it work on my own phone photos? | Failed by one: 20/20 defects found, but 5/20 false alarms (limit 4) |
+
+The rules for each test were committed before it was run, and nothing was tuned on test photos.
 
 ## Results
+
+Trained on good images only, on `bottle`, `carpet` and `transistor`. PatchCore meets all three criteria in [EVALUATION_PLAN.md](EVALUATION_PLAN.md), with at most 0.1111 s median CPU inference time.
 
 | Category | Model | Image AUROC | Pixel AUROC | Detections | False Alarms | Median Inference (ms) |
 |---|---|---:|---:|---:|---:|---:|
@@ -80,11 +95,9 @@ Full report: [results/phone/REPORT_V4.md](results/phone/REPORT_V4.md).
 
 ## Demo
 
-![Local Gradio demo screenshot](docs/demo.png)
-
 A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the heatmap, score and verdict. **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
 
-Run the PatchCore train and evaluate steps first (the memory banks are not in the repo), then start the demo in PowerShell (opens at `http://127.0.0.1:7860`):
+After the [setup](#setup-and-reproduce), start the demo in PowerShell (opens at `http://127.0.0.1:7860`). "Add a product" works straight away. The built-in products appear only after you run their PatchCore train and evaluate steps, because the memory banks are not in the repo.
 
 ```powershell
 pip install -r requirements-demo.txt
@@ -113,7 +126,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Place MVTec AD under `data/mvtec/{bottle,carpet,transistor}/`, then run in PowerShell:
+**v1.** Place MVTec AD under `data/mvtec/{bottle,carpet,transistor}/`, then run in PowerShell:
 
 ```powershell
 python -m pytest -q
@@ -122,26 +135,49 @@ python scripts/check_data.py
 foreach ($cat in @("bottle", "carpet", "transistor")) {
   python scripts/train_ae.py --category $cat
   python scripts/evaluate_ae.py --category $cat
+  Copy-Item "outputs/ae/$cat/metrics.json" "results/ae/$cat.json"
   python scripts/train_patchcore.py --category $cat
   python scripts/evaluate_patchcore.py --category $cat
+  Copy-Item "outputs/patchcore/$cat/metrics.json" "results/patchcore/$cat.json"
 }
 
 python scripts/make_heatmaps.py
 python scripts/make_report.py
 ```
 
+**v2.** Run v1 first. Add `screw` and `grid` to `data/mvtec/`, then:
+
+```powershell
+foreach ($cat in @("screw", "grid")) {
+  python scripts/train_patchcore.py --category $cat --out outputs/patchcore_v2/input224
+  python scripts/evaluate_patchcore.py --category $cat --out outputs/patchcore_v2/input224
+  Copy-Item "outputs/patchcore_v2/input224/$cat/metrics.json" "results/patchcore_v2/input224/$cat.json"
+}
+foreach ($cat in @("screw", "grid", "bottle", "carpet", "transistor")) {
+  python scripts/train_patchcore.py --category $cat --out outputs/patchcore_v2/input336 --resize 384 --crop 336
+  python scripts/evaluate_patchcore.py --category $cat --out outputs/patchcore_v2/input336 --resize 384 --crop 336
+  Copy-Item "outputs/patchcore_v2/input336/$cat/metrics.json" "results/patchcore_v2/input336/$cat.json"
+}
+python scripts/compare_v2.py
+```
+
+**v3.** Add `hazelnut` to `data/mvtec/`. The script refuses to overwrite results, so move `results/learn40` away first:
+
+```powershell
+python scripts/evaluate_new_product.py
+```
+
+**v4.** Run with `python scripts/evaluate_phone_photos.py`. The biscuit photos are not in the repo, so this needs your own photos in the folders described in the script.
+
 ## Project Layout
 
-- `EVALUATION_PLAN.md` — fixed evaluation protocol and success criteria
-- `EVALUATION_PLAN_V2.md` — input-size experiment plan
-- `scripts/compare_v2.py` and `results/patchcore_v2/` — v2 comparison and results
-- `app.py` — local Gradio demo for PatchCore
-- `requirements-demo.txt` — Gradio dependency for the local demo
-- `defect/` — `data.py`, `metrics.py`, `autoencoder.py`, `patchcore.py`
-- `scripts/` — `check_data.py`, `train_ae.py`, `evaluate_ae.py`, `train_patchcore.py`, `evaluate_patchcore.py`, `make_heatmaps.py`, `make_report.py`
-- `tests/` — unit tests for data, metrics, autoencoder, PatchCore, and the demo (`test_app.py`)
-- `results/` — `REPORT.md`, `HEATMAP_NOTES.md`, `ae/`, and `patchcore/`
-- `docs/` — example overlay images and demo screenshot
+- `app.py`: Gradio demo with "Check a photo" and "Add a product"
+- `defect/`: data loading, metrics, autoencoder, PatchCore, and `products.py` (learning a new product)
+- `scripts/`: training, evaluation, heatmaps and reports
+- `tests/`: unit tests, run on every push with GitHub Actions
+- `EVALUATION_PLAN*.md`: the rules for each test, committed before it was run
+- `results/`: reports and scores for each test
+- `docs/`: images used in this README
 
 ## Limitations
 
@@ -155,3 +191,9 @@ python scripts/make_report.py
 ## Dataset Credit
 
 Uses the MVTec AD dataset (Bergmann et al., "MVTec AD", CVPR 2019), licensed under CC BY-NC-SA 4.0. The full dataset is not included in this repository; the images in `docs/` are adapted from it (resized, cropped, heatmap added), and the demo screenshot also shows MVTec AD images, under CC BY-NC-SA 4.0.
+
+The biscuit photos were taken by me.
+
+## License
+
+The code is under the [MIT License](LICENSE). MVTec AD images keep their own CC BY-NC-SA 4.0 license.
