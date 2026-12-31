@@ -48,6 +48,28 @@ The rules were committed in [EVALUATION_PLAN_V3.md](EVALUATION_PLAN_V3.md) befor
 
 Full report: [results/learn40/REPORT_V3.md](results/learn40/REPORT_V3.md).
 
+## v4: Does It Work on My Own Phone Photos?
+
+The rules were committed in [EVALUATION_PLAN_V4.md](EVALUATION_PLAN_V4.md) before any photo was given to the app. It learned Parle-G biscuits from 30 phone photos taken at home, then checked 20 other biscuits, each photographed good and then damaged.
+
+| Metric | Result (95% Wilson interval) | Rule | |
+|---|---:|---:|---|
+| Image AUROC | 0.9950 | at least 0.85 | Pass |
+| Damaged biscuits found | 20/20 [83.9%, 100.0%] | at least 16 | Pass |
+| False alarms | 5/20 [11.2%, 46.9%] | at most 4 | **Fail** |
+
+- **Verdict: FAIL**, by one false alarm. All 10 small defects (thin breaks and 5 mm chips) and all 10 big ones were found.
+- **Why:** in 2 of the 5 false alarms, the heatmap points to crumbs or specks on the paper. In the other 3 it covers the biscuit itself, and changes in distance and angle are a likely cause.
+- **Drift:** 4 of the 5 false alarms were in the second half of the test photos, which suggests the setup slowly moved away from the learning photos.
+- **Not tuned afterwards:** the threshold was left as learned, because changing it now would be tuning on the test photos.
+- **Limit:** this is a small test with one object, one phone and one session.
+
+| Small chip, found | Good biscuit, false alarm caused by a crumb |
+|---|---|
+| ![Chip found](docs/biscuit-detected.png) | ![False alarm from a crumb](docs/biscuit-false-alarm.png) |
+
+Full report: [results/phone/REPORT_V4.md](results/phone/REPORT_V4.md).
+
 ## Examples
 
 ![PatchCore bottle detection example](docs/example-detected.png)
@@ -128,6 +150,7 @@ python scripts/make_report.py
 - **Simplified PatchCore**: Uses frozen ResNet-18 features and a 10% coreset without neighborhood score reweighting.
 - **Small test counts and resolution**: Test sets have 20–60 good and 40–89 defect images per category, and inputs are resized to 256x256 and center-cropped to 224x224.
 - **Learning photos must all be good**: Even one defective photo in "Add a product" can teach the app that the defect is normal, so it may miss similar defects.
+- **Sensitive to the photo setup**: Crumbs, specks, or a change in distance, angle or light can cause false alarms. Use a fixed phone and a clean background.
 
 ## Dataset Credit
 
