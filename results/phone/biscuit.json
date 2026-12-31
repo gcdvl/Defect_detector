@@ -1,0 +1,80 @@
+{
+  "product": "biscuit_v4",
+  "counts": {
+    "train/good": 30,
+    "test/good": 20,
+    "test/small": 10,
+    "test/big": 10
+  },
+  "threshold": 1.6668194949626922,
+  "image_auroc": 0.995,
+  "threshold_eval": {
+    "recall": 1.0,
+    "false_alarm_rate": 0.25,
+    "threshold": 1.6668194949626922,
+    "n_good": 20,
+    "n_defect": 20,
+    "tp": 20,
+    "fp": 5,
+    "tn": 15,
+    "fn": 0,
+    "detections_wilson_95": [
+      0.8388748419471806,
+      1.0
+    ],
+    "false_alarms_wilson_95": [
+      0.11186170140766569,
+      0.468700877618744
+    ]
+  },
+  "per_group": {
+    "small": {
+      "detected": 10,
+      "total": 10
+    },
+    "big": {
+      "detected": 10,
+      "total": 10
+    }
+  },
+  "misses": [],
+  "false_alarms": [
+    {
+      "file": "IMG20261230224218.jpg",
+      "group": "good",
+      "score": 1.687766194343567,
+      "heatmap": "good_IMG20261230224218_DEFECT.png"
+    },
+    {
+      "file": "IMG20261230230457.jpg",
+      "group": "good",
+      "score": 1.8115954399108887,
+      "heatmap": "good_IMG20261230230457_DEFECT.png"
+    },
+    {
+      "file": "IMG20261230230805.jpg",
+      "group": "good",
+      "score": 1.7219558954238892,
+      "heatmap": "good_IMG20261230230805_DEFECT.png"
+    },
+    {
+      "file": "IMG20261230230838.jpg",
+      "group": "good",
+      "score": 1.7139308452606201,
+      "heatmap": "good_IMG20261230230838_DEFECT.png"
+    },
+    {
+      "file": "IMG20261230231141.jpg",
+      "group": "good",
+      "score": 1.872635841369629,
+      "heatmap": "good_IMG20261230231141_DEFECT.png"
+    }
+  ],
+  "learn_time_sec": 29.927723000058904,
+  "rule": {
+    "auroc_pass": true,
+    "detections_pass": true,
+    "false_alarms_pass": false,
+    "passed": false
+  }
+}
