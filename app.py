@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import time
 from pathlib import Path
@@ -15,6 +16,7 @@ from PIL import Image
 from defect.patchcore import PatchCoreExtractor, compute_heatmap, score_image
 from defect.products import (
     BUILTIN_CATEGORIES,
+    MIN_PHOTOS,
     PRODUCTS_ROOT,
     learn_product,
     list_learned_products,
@@ -238,6 +240,91 @@ def refresh_products():
     return gr.update(choices=available_products())
 
 
+CARD_COLORS = {"ok": "#15803d", "defect": "#b91c1c", "info": "#475569"}
+
+
+def _card(kind: str, title: str, text: str, extra: str = "") -> str:
+    """Return a colored card. `title` and `text` are escaped; `extra` must be trusted HTML."""
+    return (
+        f'<div role="status" style="background:{CARD_COLORS[kind]};color:#fff;border-radius:10px;'
+        f'padding:14px 18px;min-height:118px;box-sizing:border-box">'
+        f'<div style="font-size:26px;font-weight:700;line-height:1.25;color:#fff">{html.escape(title)}</div>'
+        f'<div style="font-size:15px;margin-top:2px;color:#fff">{html.escape(text)}</div>{extra}</div>'
+    )
+
+
+def result_card(score: float | None, threshold: float, learned: float | None, elapsed: str = "") -> str:
+    """Return the verdict card. The verdict itself always comes from _verdict_text."""
+    if score is None:
+        return _card("info", "No result yet", "Choose a product, add a photo and click Check photo.")
+    is_defect = _verdict_text(score, threshold) == "DEFECT"
+    top = max(2.0 * threshold, 1.05 * score, 1e-9)
+    bar = (
+        '<div style="position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:12px">'
+        f'<div style="width:{100.0 * score / top:.1f}%;height:8px;border-radius:4px;background:#fff"></div>'
+        f'<div style="position:absolute;top:-4px;left:{100.0 * threshold / top:.1f}%;width:3px;height:16px;background:#0f172a"></div></div>'
+    )
+    note = f"Score {score:.3f}, limit {threshold:.3f} (dark line)"
+    if learned is not None and abs(threshold - learned) > 1e-6:
+        note += f". You moved the limit from {learned:.3f}"
+    if elapsed:
+        note += f". Checked in {elapsed}"
+    bar += f'<div style="font-size:13px;margin-top:6px;color:#fff">{html.escape(note)}</div>'
+    if is_defect:
+        return _card("defect", "\u2715 DEFECT", "Looks different from the good photos. Check the red and yellow areas.", bar)
+    return _card("ok", "\u2713 OK", "Looks like the good photos.", bar)
+
+
+def check_photo_ui(category: str, image_input, threshold: float):
+    """Run run_inference and turn its output into the visible result."""
+    if not category:
+        return None, _card("info", "No product yet", "Teach the app one in the Add a product tab."), None, None
+    if image_input is None:
+        return None, _card("info", "No photo yet", "Add a photo first, then click Check photo."), None, None
+    try:
+        overlay, _, _, elapsed, score, cat = run_inference(category, image_input, threshold)
+    except Exception as exc:
+        return None, _card("info", "Could not check this photo", str(exc)), None, None
+    learned = float(_ensure_product(category)["threshold"])
+    shown = overlay.resize((660, 660), Image.Resampling.BILINEAR)  # larger on screen only
+    return shown, result_card(score, float(threshold), learned, elapsed), score, cat
+
+
+def change_product_ui(category: str | None):
+    slider, *_ = on_category_change(category)
+    return slider, None, result_card(None, 0.0, None), None, None
+
+
+def clear_result_ui():
+    return None, result_card(None, 0.0, None), None, None
+
+
+def move_limit_ui(last_score, last_category, category, threshold: float) -> str:
+    if last_score is None or last_category != category:
+        return result_card(None, 0.0, None)
+    return result_card(float(last_score), float(threshold), float(_ensure_product(category)["threshold"]))
+
+
+def photo_count_text(files: list[str] | None) -> str:
+    n = len(files or [])
+    if n == 0:
+        return f"No photos yet. Add at least {MIN_PHOTOS}."
+    if n < MIN_PHOTOS:
+        return f"**{n} photos.** Add at least {MIN_PHOTOS - n} more."
+    return f"**{n} photos.** Ready to learn."
+
+
+def learn_ui(name: str, files: list[str] | None, changed_copies: bool, progress=gr.Progress()):
+    message, update = add_product_handler(name, files, changed_copies, progress)
+    if message.startswith("Error: "):
+        return _card("defect", "Could not learn this product", message.removeprefix("Error: ")), update
+    text = f"Learned from {len(files)} photos. Open Check a photo to try it."
+    return _card("ok", f"\u2713 {name.strip()} is ready", text), update
+
+
+LAUNCH_KWARGS = {"theme": gr.themes.Default(primary_hue="blue", neutral_hue="slate")}
+
+
 def build_demo() -> gr.Blocks:
     products = available_products()
     default_cat = products[0] if products else None
@@ -250,119 +337,97 @@ def build_demo() -> gr.Blocks:
         default_max = 3.0
     examples = _build_examples(products)
 
-    with gr.Blocks(title="PatchCore Defect Detector", analytics_enabled=False) as demo:
-        gr.Markdown("# PatchCore Defect Detector")
+    with gr.Blocks(title="Defect Detector", analytics_enabled=False) as demo:
+        gr.Markdown("# Defect Detector\nLearns what a good product looks like, then shows what is different in new photos.")
 
         with gr.Tabs():
             with gr.Tab("Check a photo"):
-                gr.Markdown(
-                    "**Note:** This demo works only for images similar to the selected product. "
-                    "Moving the threshold slider updates only the live verdict and does not change the reported results."
-                )
-
                 last_score_state = gr.State(None)
                 last_category_state = gr.State(None)
 
                 with gr.Row():
                     with gr.Column():
-                        category_dd = gr.Dropdown(
-                            choices=products,
-                            value=default_cat,
-                            label="Product",
-                        )
-                        image_in = gr.Image(type="filepath", label="Input Image")
-                        threshold_slider = gr.Slider(
-                            minimum=0.0,
-                            maximum=default_max,
-                            value=default_thresh,
-                            step=1e-8,
-                            label="Threshold (lower = more sensitive)",
-                        )
-                        run_btn = gr.Button("Detect Defects", variant="primary")
+                        category_dd = gr.Dropdown(choices=products, value=default_cat, label="Product")
+                        image_in = gr.Image(type="filepath", label="Photo to check", height=330)
+                        run_btn = gr.Button("Check photo", variant="primary", size="lg")
 
                     with gr.Column():
-                        heatmap_out = gr.Image(type="pil", label="Heatmap Overlay (fixed scale per product)")
-                        score_out = gr.Textbox(label="Anomaly Score", interactive=False)
-                        verdict_out = gr.Textbox(label="Verdict (score > threshold)", interactive=False)
-                        time_out = gr.Textbox(label="Inference Time", interactive=False)
+                        result_out = gr.HTML(result_card(None, 0.0, None), padding=False)
+                        heatmap_out = gr.Image(
+                            type="pil", label="Heatmap: blue is normal, red is unusual", height=330, interactive=False
+                        )
 
-                if examples:
-                    gr.Examples(
-                        examples=examples,
-                        inputs=[category_dd, image_in],
-                        label="Examples (MVTec AD test set)",
+                with gr.Accordion("Sensitivity (advanced)", open=False):
+                    threshold_slider = gr.Slider(
+                        minimum=0.0,
+                        maximum=default_max,
+                        value=default_thresh,
+                        step=1e-8,
+                        label="Limit",
+                        info="Lower finds more defects but gives more false alarms. Choosing the product again resets it.",
                     )
 
+                if examples:
+                    with gr.Accordion("Example photos", open=False):
+                        gr.Examples(examples=examples, inputs=[category_dd, image_in], label="MVTec AD test set")
+
+                gr.Markdown("Use the same angle, distance, light and background as the photos the app learned from.")
+
+                result_parts = [heatmap_out, result_out, last_score_state, last_category_state]
                 category_dd.change(
-                    fn=on_category_change,
-                    inputs=[category_dd],
-                    outputs=[
-                        threshold_slider,
-                        heatmap_out,
-                        score_out,
-                        verdict_out,
-                        time_out,
-                        last_score_state,
-                        last_category_state,
-                    ],
+                    fn=change_product_ui, inputs=[category_dd], outputs=[threshold_slider, *result_parts]
                 )
-                image_in.change(
-                    fn=clear_outputs,
-                    inputs=None,
-                    outputs=[
-                        heatmap_out,
-                        score_out,
-                        verdict_out,
-                        time_out,
-                        last_score_state,
-                        last_category_state,
-                    ],
-                )
+                image_in.change(fn=clear_result_ui, inputs=None, outputs=result_parts)
                 run_btn.click(
-                    fn=run_inference,
-                    inputs=[category_dd, image_in, threshold_slider],
-                    outputs=[
-                        heatmap_out,
-                        score_out,
-                        verdict_out,
-                        time_out,
-                        last_score_state,
-                        last_category_state,
-                    ],
+                    fn=check_photo_ui, inputs=[category_dd, image_in, threshold_slider], outputs=result_parts
                 )
                 threshold_slider.input(
-                    fn=update_verdict,
+                    fn=move_limit_ui,
                     inputs=[last_score_state, last_category_state, category_dd, threshold_slider],
-                    outputs=[verdict_out],
+                    outputs=[result_out],
                 )
 
             with gr.Tab("Add a product"):
-                gr.Markdown(
-                    "**Photo tips:** Fix the phone in one place. Keep the same angle, distance, light and a clean, plain background. "
-                    "Wipe away crumbs and dust. Every learning photo must be defect-free (minimum 20, about 40 is better)."
-                )
-                new_name = gr.Textbox(
-                    label="Product Name",
-                    placeholder="e.g. my_part_01 (letters, digits, - and _ only)",
-                )
-                new_photos = gr.File(
-                    file_count="multiple",
-                    file_types=["image"],
-                    label="Good (defect-free) photos (minimum 20)",
-                )
-                changed_copies_cb = gr.Checkbox(
-                    value=False,
-                    label="Handle small light and angle changes (slower)",
-                    info=(
-                        "Also learns from slightly rotated, darker and brighter copies of your photos. "
-                        "Takes about 1 minute for 20 photos and 5 minutes for 40."
-                    ),
-                )
-                learn_btn = gr.Button("Learn", variant="primary")
-                learn_status = gr.Textbox(label="Status", interactive=False)
+                with gr.Row():
+                    with gr.Column(scale=3):
+                        new_name = gr.Textbox(
+                            label="1. Product name",
+                            placeholder="my_part_01",
+                            info="Letters, digits, - and _ only.",
+                        )
+                        new_photos = gr.File(
+                            file_count="multiple",
+                            file_types=["image"],
+                            label="2. Good photos (no defects)",
+                            height=210,
+                        )
+                        photo_count = gr.Markdown(photo_count_text(None))
+                        changed_copies_cb = gr.Checkbox(
+                            value=False,
+                            label="Handle small light and angle changes (slower)",
+                            info=(
+                                "Also learns from slightly rotated, darker and brighter copies of your photos. "
+                                "Takes about 1 minute for 20 photos and 5 minutes for 40."
+                            ),
+                        )
+                        learn_btn = gr.Button("Learn product", variant="primary", size="lg")
+                    with gr.Column(scale=2):
+                        learn_status = gr.HTML(
+                            _card("info", "Not started", "Add a name and photos, then click Learn product."),
+                            padding=False,
+                        )
+                        gr.Markdown(
+                            "### Taking good photos\n"
+                            f"- Take at least {MIN_PHOTOS}. About 40 is better.\n"
+                            "- Keep the phone fixed in one place.\n"
+                            "- Keep the same distance, angle and light.\n"
+                            "- Use a plain background and wipe away crumbs and dust.\n"
+                            "- Every photo must show a good product. Even one defect can teach the app the wrong thing."
+                        )
 
+                new_photos.change(fn=photo_count_text, inputs=[new_photos], outputs=[photo_count])
                 learn_btn.click(
-                    fn=add_product_handler,
+                    fn=learn_ui,
                     inputs=[new_name, new_photos, changed_copies_cb],
                     outputs=[learn_status, category_dd],
                 )
@@ -374,4 +439,4 @@ def build_demo() -> gr.Blocks:
 
 if __name__ == "__main__":
     demo_app = build_demo()
-    demo_app.launch(server_name="127.0.0.1", share=False)
+    demo_app.launch(server_name="127.0.0.1", share=False, **LAUNCH_KWARGS)
