@@ -1,0 +1,5510 @@
+{
+  "product": "biscuit",
+  "settings": {
+    "sizes": [
+      10,
+      20
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "test_changes": [
+      "none",
+      "darker",
+      "brighter",
+      "blur",
+      "rotate"
+    ]
+  },
+  "picked_files": {
+    "42": [
+      "IMG20261230223620.jpg",
+      "IMG20261230222649.jpg",
+      "IMG20261230222045.jpg",
+      "IMG20261230223727.jpg",
+      "IMG20261230222831.jpg",
+      "IMG20261230222812.jpg",
+      "IMG20261230224020.jpg",
+      "IMG20261230222709.jpg",
+      "IMG20261230224147.jpg",
+      "IMG20261230223529.jpg",
+      "IMG20261230222629.jpg",
+      "IMG20261230223546.jpg",
+      "IMG20261230223407.jpg",
+      "IMG20261230222558.jpg",
+      "IMG20261230224131.jpg",
+      "IMG20261230223507.jpg",
+      "IMG20261230223639.jpg",
+      "IMG20261230224202.jpg",
+      "IMG20261230224050.jpg",
+      "IMG20261230222909.jpg"
+    ],
+    "43": [
+      "IMG20261230222558.jpg",
+      "IMG20261230222909.jpg",
+      "IMG20261230223708.jpg",
+      "IMG20261230224020.jpg",
+      "IMG20261230222709.jpg",
+      "IMG20261230223431.jpg",
+      "IMG20261230222937.jpg",
+      "IMG20261230223639.jpg",
+      "IMG20261230222649.jpg",
+      "IMG20261230224117.jpg",
+      "IMG20261230223602.jpg",
+      "IMG20261230223451.jpg",
+      "IMG20261230222045.jpg",
+      "IMG20261230223507.jpg",
+      "IMG20261230223407.jpg",
+      "IMG20261230224147.jpg",
+      "IMG20261230222731.jpg",
+      "IMG20261230223620.jpg",
+      "IMG20261230222831.jpg",
+      "IMG20261230222752.jpg"
+    ],
+    "44": [
+      "IMG20261230223407.jpg",
+      "IMG20261230223507.jpg",
+      "IMG20261230223529.jpg",
+      "IMG20261230223708.jpg",
+      "IMG20261230222649.jpg",
+      "IMG20261230222731.jpg",
+      "IMG20261230223346.jpg",
+      "IMG20261230222812.jpg",
+      "IMG20261230222909.jpg",
+      "IMG20261230222045.jpg",
+      "IMG20261230224117.jpg",
+      "IMG20261230224050.jpg",
+      "IMG20261230223620.jpg",
+      "IMG20261230223546.jpg",
+      "IMG20261230224020.jpg",
+      "IMG20261230223727.jpg",
+      "IMG20261230222831.jpg",
+      "IMG20261230222937.jpg",
+      "IMG20261230222709.jpg",
+      "IMG20261230222922.jpg"
+    ]
+  },
+  "extra_files": [],
+  "versions": {
+    "A": {
+      "10": [
+        {
+          "seed": 42,
+          "threshold": 1.7555228650569914,
+          "bank_seconds": 2.0624468001769856,
+          "scoring_seconds": 2.3425876001128927,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9500000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.6,
+              "tp": 19,
+              "fn": 1,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9349999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.7,
+              "tp": 19,
+              "fn": 1,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9725,
+              "recall": 1.0,
+              "false_alarm_rate": 0.7,
+              "tp": 20,
+              "fn": 0,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.815,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.845,
+              "recall": 1.0,
+              "false_alarm_rate": 0.95,
+              "tp": 20,
+              "fn": 0,
+              "fp": 19,
+              "tn": 1,
+              "test_only_false_alarms": {
+                "fp": 19,
+                "n_good": 20,
+                "rate": 0.95
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.717405778169632,
+          "bank_seconds": 1.7048146998276934,
+          "scoring_seconds": 2.256079900194891,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9775,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9700000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.75,
+              "tp": 20,
+              "fn": 0,
+              "fp": 15,
+              "tn": 5,
+              "test_only_false_alarms": {
+                "fp": 15,
+                "n_good": 20,
+                "rate": 0.75
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8524999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.895,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.687704974412918,
+          "bank_seconds": 1.700794500298798,
+          "scoring_seconds": 2.2768121000844985,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9724999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9624999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.8,
+              "tp": 20,
+              "fn": 0,
+              "fp": 16,
+              "tn": 4,
+              "test_only_false_alarms": {
+                "fp": 16,
+                "n_good": 20,
+                "rate": 0.8
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.85,
+              "tp": 20,
+              "fn": 0,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8099999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.8400000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 0.95,
+              "tp": 20,
+              "fn": 0,
+              "fp": 19,
+              "tn": 1,
+              "test_only_false_alarms": {
+                "fp": 19,
+                "n_good": 20,
+                "rate": 0.95
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ],
+      "20": [
+        {
+          "seed": 42,
+          "threshold": 1.7288396596908568,
+          "bank_seconds": 12.252076699747704,
+          "scoring_seconds": 5.1263653001515195,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.15,
+              "tp": 19,
+              "fn": 1,
+              "fp": 3,
+              "tn": 17,
+              "test_only_false_alarms": {
+                "fp": 3,
+                "n_good": 20,
+                "rate": 0.15
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.96,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.35,
+              "tp": 20,
+              "fn": 0,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.835,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.885,
+              "recall": 1.0,
+              "false_alarm_rate": 0.75,
+              "tp": 20,
+              "fn": 0,
+              "fp": 15,
+              "tn": 5,
+              "test_only_false_alarms": {
+                "fp": 15,
+                "n_good": 20,
+                "rate": 0.75
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.653394091129303,
+          "bank_seconds": 11.452979300171137,
+          "scoring_seconds": 5.066205999930389,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9625,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8475000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.8900000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 0.95,
+              "tp": 20,
+              "fn": 0,
+              "fp": 19,
+              "tn": 1,
+              "test_only_false_alarms": {
+                "fp": 19,
+                "n_good": 20,
+                "rate": 0.95
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.6691541433334351,
+          "bank_seconds": 11.356374800088815,
+          "scoring_seconds": 5.125512099941261,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.97,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9624999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9875,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8350000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.91,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "D_mild": {
+      "10": [
+        {
+          "seed": 42,
+          "threshold": 1.8029363811016084,
+          "bank_seconds": 2.0624468001769856,
+          "scoring_seconds": 2.3425876001128927,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9500000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.45,
+              "tp": 19,
+              "fn": 1,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9349999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9725,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.815,
+              "recall": 1.0,
+              "false_alarm_rate": 0.95,
+              "tp": 20,
+              "fn": 0,
+              "fp": 19,
+              "tn": 1,
+              "test_only_false_alarms": {
+                "fp": 19,
+                "n_good": 20,
+                "rate": 0.95
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.845,
+              "recall": 1.0,
+              "false_alarm_rate": 0.8,
+              "tp": 20,
+              "fn": 0,
+              "fp": 16,
+              "tn": 4,
+              "test_only_false_alarms": {
+                "fp": 16,
+                "n_good": 20,
+                "rate": 0.8
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.8095302641391753,
+          "bank_seconds": 1.7048146998276934,
+          "scoring_seconds": 2.256079900194891,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9775,
+              "recall": 1.0,
+              "false_alarm_rate": 0.35,
+              "tp": 20,
+              "fn": 0,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9700000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.35,
+              "tp": 19,
+              "fn": 1,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.45,
+              "tp": 20,
+              "fn": 0,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8524999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.95,
+              "tp": 20,
+              "fn": 0,
+              "fp": 19,
+              "tn": 1,
+              "test_only_false_alarms": {
+                "fp": 19,
+                "n_good": 20,
+                "rate": 0.95
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.895,
+              "recall": 0.95,
+              "false_alarm_rate": 0.8,
+              "tp": 19,
+              "fn": 1,
+              "fp": 16,
+              "tn": 4,
+              "test_only_false_alarms": {
+                "fp": 16,
+                "n_good": 20,
+                "rate": 0.8
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.7993402481079102,
+          "bank_seconds": 1.700794500298798,
+          "scoring_seconds": 2.2768121000844985,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9724999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9624999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.45,
+              "tp": 19,
+              "fn": 1,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8099999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.8400000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 0.85,
+              "tp": 20,
+              "fn": 0,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ],
+      "20": [
+        {
+          "seed": 42,
+          "threshold": 1.753757017850876,
+          "bank_seconds": 12.252076699747704,
+          "scoring_seconds": 5.1263653001515195,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.15,
+              "tp": 19,
+              "fn": 1,
+              "fp": 3,
+              "tn": 17,
+              "test_only_false_alarms": {
+                "fp": 3,
+                "n_good": 20,
+                "rate": 0.15
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.96,
+              "recall": 0.95,
+              "false_alarm_rate": 0.2,
+              "tp": 19,
+              "fn": 1,
+              "fp": 4,
+              "tn": 16,
+              "test_only_false_alarms": {
+                "fp": 4,
+                "n_good": 20,
+                "rate": 0.2
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.3,
+              "tp": 20,
+              "fn": 0,
+              "fp": 6,
+              "tn": 14,
+              "test_only_false_alarms": {
+                "fp": 6,
+                "n_good": 20,
+                "rate": 0.3
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.835,
+              "recall": 1.0,
+              "false_alarm_rate": 0.85,
+              "tp": 20,
+              "fn": 0,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.885,
+              "recall": 0.95,
+              "false_alarm_rate": 0.7,
+              "tp": 19,
+              "fn": 1,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.7104044675827026,
+          "bank_seconds": 11.452979300171137,
+          "scoring_seconds": 5.066205999930389,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.35,
+              "tp": 20,
+              "fn": 0,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9625,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.5,
+              "tp": 20,
+              "fn": 0,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8475000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.8900000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 0.85,
+              "tp": 20,
+              "fn": 0,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.7085030019283294,
+          "bank_seconds": 11.356374800088815,
+          "scoring_seconds": 5.125512099941261,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.97,
+              "recall": 0.95,
+              "false_alarm_rate": 0.45,
+              "tp": 19,
+              "fn": 1,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9624999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.45,
+              "tp": 19,
+              "fn": 1,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9875,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8350000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.91,
+              "recall": 1.0,
+              "false_alarm_rate": 0.8,
+              "tp": 20,
+              "fn": 0,
+              "fp": 16,
+              "tn": 4,
+              "test_only_false_alarms": {
+                "fp": 16,
+                "n_good": 20,
+                "rate": 0.8
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "D_wide": {
+      "10": [
+        {
+          "seed": 42,
+          "threshold": 2.1164058208465577,
+          "bank_seconds": 2.0624468001769856,
+          "scoring_seconds": 2.3425876001128927,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9500000000000001,
+              "recall": 0.7,
+              "false_alarm_rate": 0.0,
+              "tp": 14,
+              "fn": 6,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 4,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9349999999999999,
+              "recall": 0.65,
+              "false_alarm_rate": 0.05,
+              "tp": 13,
+              "fn": 7,
+              "fp": 1,
+              "tn": 19,
+              "test_only_false_alarms": {
+                "fp": 1,
+                "n_good": 20,
+                "rate": 0.05
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 3,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9725,
+              "recall": 0.8,
+              "false_alarm_rate": 0.05,
+              "tp": 16,
+              "fn": 4,
+              "fp": 1,
+              "tn": 19,
+              "test_only_false_alarms": {
+                "fp": 1,
+                "n_good": 20,
+                "rate": 0.05
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 6,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.815,
+              "recall": 0.75,
+              "false_alarm_rate": 0.4,
+              "tp": 15,
+              "fn": 5,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.845,
+              "recall": 0.65,
+              "false_alarm_rate": 0.1,
+              "tp": 13,
+              "fn": 7,
+              "fp": 2,
+              "tn": 18,
+              "test_only_false_alarms": {
+                "fp": 2,
+                "n_good": 20,
+                "rate": 0.1
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 3,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 2.123626708984375,
+          "bank_seconds": 1.7048146998276934,
+          "scoring_seconds": 2.256079900194891,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9775,
+              "recall": 0.7,
+              "false_alarm_rate": 0.0,
+              "tp": 14,
+              "fn": 6,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 4,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9700000000000001,
+              "recall": 0.7,
+              "false_alarm_rate": 0.0,
+              "tp": 14,
+              "fn": 6,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 4,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 0.75,
+              "false_alarm_rate": 0.05,
+              "tp": 15,
+              "fn": 5,
+              "fp": 1,
+              "tn": 19,
+              "test_only_false_alarms": {
+                "fp": 1,
+                "n_good": 20,
+                "rate": 0.05
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8524999999999999,
+              "recall": 0.75,
+              "false_alarm_rate": 0.3,
+              "tp": 15,
+              "fn": 5,
+              "fp": 6,
+              "tn": 14,
+              "test_only_false_alarms": {
+                "fp": 6,
+                "n_good": 20,
+                "rate": 0.3
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.895,
+              "recall": 0.6,
+              "false_alarm_rate": 0.05,
+              "tp": 12,
+              "fn": 8,
+              "fp": 1,
+              "tn": 19,
+              "test_only_false_alarms": {
+                "fp": 1,
+                "n_good": 20,
+                "rate": 0.05
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 2,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 2.109205496311188,
+          "bank_seconds": 1.700794500298798,
+          "scoring_seconds": 2.2768121000844985,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9724999999999999,
+              "recall": 0.8,
+              "false_alarm_rate": 0.0,
+              "tp": 16,
+              "fn": 4,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 6,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9624999999999999,
+              "recall": 0.75,
+              "false_alarm_rate": 0.0,
+              "tp": 15,
+              "fn": 5,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.99,
+              "recall": 0.85,
+              "false_alarm_rate": 0.0,
+              "tp": 17,
+              "fn": 3,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 7,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8099999999999999,
+              "recall": 0.8,
+              "false_alarm_rate": 0.65,
+              "tp": 16,
+              "fn": 4,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 6,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.8400000000000001,
+              "recall": 0.75,
+              "false_alarm_rate": 0.2,
+              "tp": 15,
+              "fn": 5,
+              "fp": 4,
+              "tn": 16,
+              "test_only_false_alarms": {
+                "fp": 4,
+                "n_good": 20,
+                "rate": 0.2
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ],
+      "20": [
+        {
+          "seed": 42,
+          "threshold": 2.0728734970092773,
+          "bank_seconds": 12.252076699747704,
+          "scoring_seconds": 5.1263653001515195,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 0.7,
+              "false_alarm_rate": 0.0,
+              "tp": 14,
+              "fn": 6,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 4,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.96,
+              "recall": 0.6,
+              "false_alarm_rate": 0.0,
+              "tp": 12,
+              "fn": 8,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 2,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 0.8,
+              "false_alarm_rate": 0.0,
+              "tp": 16,
+              "fn": 4,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 6,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.835,
+              "recall": 0.75,
+              "false_alarm_rate": 0.3,
+              "tp": 15,
+              "fn": 5,
+              "fp": 6,
+              "tn": 14,
+              "test_only_false_alarms": {
+                "fp": 6,
+                "n_good": 20,
+                "rate": 0.3
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.885,
+              "recall": 0.6,
+              "false_alarm_rate": 0.05,
+              "tp": 12,
+              "fn": 8,
+              "fp": 1,
+              "tn": 19,
+              "test_only_false_alarms": {
+                "fp": 1,
+                "n_good": 20,
+                "rate": 0.05
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 2,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 2.0413485407829284,
+          "bank_seconds": 11.452979300171137,
+          "scoring_seconds": 5.066205999930389,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 0.75,
+              "false_alarm_rate": 0.0,
+              "tp": 15,
+              "fn": 5,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9625,
+              "recall": 0.8,
+              "false_alarm_rate": 0.0,
+              "tp": 16,
+              "fn": 4,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 6,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 0.9,
+              "false_alarm_rate": 0.0,
+              "tp": 18,
+              "fn": 2,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 8,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8475000000000001,
+              "recall": 0.75,
+              "false_alarm_rate": 0.35,
+              "tp": 15,
+              "fn": 5,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.8900000000000001,
+              "recall": 0.75,
+              "false_alarm_rate": 0.05,
+              "tp": 15,
+              "fn": 5,
+              "fp": 1,
+              "tn": 19,
+              "test_only_false_alarms": {
+                "fp": 1,
+                "n_good": 20,
+                "rate": 0.05
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 2.056131148338318,
+          "bank_seconds": 11.356374800088815,
+          "scoring_seconds": 5.125512099941261,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.97,
+              "recall": 0.8,
+              "false_alarm_rate": 0.0,
+              "tp": 16,
+              "fn": 4,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 6,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9624999999999999,
+              "recall": 0.75,
+              "false_alarm_rate": 0.0,
+              "tp": 15,
+              "fn": 5,
+              "fp": 0,
+              "tn": 20,
+              "test_only_false_alarms": {
+                "fp": 0,
+                "n_good": 20,
+                "rate": 0.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9875,
+              "recall": 0.9,
+              "false_alarm_rate": 0.05,
+              "tp": 18,
+              "fn": 2,
+              "fp": 1,
+              "tn": 19,
+              "test_only_false_alarms": {
+                "fp": 1,
+                "n_good": 20,
+                "rate": 0.05
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 8,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8350000000000001,
+              "recall": 0.75,
+              "false_alarm_rate": 0.35,
+              "tp": 15,
+              "fn": 5,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 5,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.91,
+              "recall": 0.85,
+              "false_alarm_rate": 0.05,
+              "tp": 17,
+              "fn": 3,
+              "fp": 1,
+              "tn": 19,
+              "test_only_false_alarms": {
+                "fp": 1,
+                "n_good": 20,
+                "rate": 0.05
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 7,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "B_mild": {
+      "10": [
+        {
+          "seed": 42,
+          "threshold": 1.7593601942062378,
+          "bank_seconds": 17.20934850012418,
+          "scoring_seconds": 0.28243969997856766,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.975,
+              "recall": 1.0,
+              "false_alarm_rate": 0.7,
+              "tp": 20,
+              "fn": 0,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9500000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.7,
+              "tp": 19,
+              "fn": 1,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.75,
+              "tp": 20,
+              "fn": 0,
+              "fp": 15,
+              "tn": 5,
+              "test_only_false_alarms": {
+                "fp": 15,
+                "n_good": 20,
+                "rate": 0.75
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8425,
+              "recall": 1.0,
+              "false_alarm_rate": 0.95,
+              "tp": 20,
+              "fn": 0,
+              "fp": 19,
+              "tn": 1,
+              "test_only_false_alarms": {
+                "fp": 19,
+                "n_good": 20,
+                "rate": 0.95
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9175,
+              "recall": 0.95,
+              "false_alarm_rate": 0.7,
+              "tp": 19,
+              "fn": 1,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.7780586183071136,
+          "bank_seconds": 17.114500199910253,
+          "scoring_seconds": 0.2665267998818308,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9675,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9524999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.55,
+              "tp": 19,
+              "fn": 1,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.975,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8575,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9324999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.734188187122345,
+          "bank_seconds": 17.10928579978645,
+          "scoring_seconds": 0.25890780007466674,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.98,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9575,
+              "recall": 1.0,
+              "false_alarm_rate": 0.85,
+              "tp": 20,
+              "fn": 0,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.75,
+              "tp": 20,
+              "fn": 0,
+              "fp": 15,
+              "tn": 5,
+              "test_only_false_alarms": {
+                "fp": 15,
+                "n_good": 20,
+                "rate": 0.75
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.83,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9175,
+              "recall": 1.0,
+              "false_alarm_rate": 0.85,
+              "tp": 20,
+              "fn": 0,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ],
+      "20": [
+        {
+          "seed": 42,
+          "threshold": 1.729387426376343,
+          "bank_seconds": 65.90807630016934,
+          "scoring_seconds": 0.7247567999875173,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9925,
+              "recall": 1.0,
+              "false_alarm_rate": 0.45,
+              "tp": 20,
+              "fn": 0,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9675,
+              "recall": 0.95,
+              "false_alarm_rate": 0.55,
+              "tp": 19,
+              "fn": 1,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8599999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9175,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.6890034437179566,
+          "bank_seconds": 67.0383899002336,
+          "scoring_seconds": 0.7558378998655826,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9775,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.97,
+              "recall": 0.95,
+              "false_alarm_rate": 0.55,
+              "tp": 19,
+              "fn": 1,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.7,
+              "tp": 20,
+              "fn": 0,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8425,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.94,
+              "recall": 0.95,
+              "false_alarm_rate": 0.55,
+              "tp": 19,
+              "fn": 1,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.6933359444141387,
+          "bank_seconds": 66.28296110010706,
+          "scoring_seconds": 0.7424211000325158,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.975,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9924999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8500000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9249999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "B_wide": {
+      "10": [
+        {
+          "seed": 42,
+          "threshold": 1.837664967775345,
+          "bank_seconds": 16.986132899764925,
+          "scoring_seconds": 0.27761910017579794,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.95,
+              "recall": 0.95,
+              "false_alarm_rate": 0.65,
+              "tp": 19,
+              "fn": 1,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9349999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.6,
+              "tp": 19,
+              "fn": 1,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9725,
+              "recall": 1.0,
+              "false_alarm_rate": 0.7,
+              "tp": 20,
+              "fn": 0,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.84,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9375,
+              "recall": 0.95,
+              "false_alarm_rate": 0.3,
+              "tp": 19,
+              "fn": 1,
+              "fp": 6,
+              "tn": 14,
+              "test_only_false_alarms": {
+                "fp": 6,
+                "n_good": 20,
+                "rate": 0.3
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.8923023164272308,
+          "bank_seconds": 16.972312399651855,
+          "scoring_seconds": 0.2580011001555249,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.975,
+              "recall": 0.95,
+              "false_alarm_rate": 0.35,
+              "tp": 19,
+              "fn": 1,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.965,
+              "recall": 0.95,
+              "false_alarm_rate": 0.35,
+              "tp": 19,
+              "fn": 1,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.965,
+              "recall": 1.0,
+              "false_alarm_rate": 0.5,
+              "tp": 20,
+              "fn": 0,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8524999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.9,
+              "tp": 19,
+              "fn": 1,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9325,
+              "recall": 0.9,
+              "false_alarm_rate": 0.35,
+              "tp": 18,
+              "fn": 2,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 8,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.8135773003101348,
+          "bank_seconds": 16.97030549973715,
+          "scoring_seconds": 0.2711841999553144,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9674999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9499999999999998,
+              "recall": 0.95,
+              "false_alarm_rate": 0.65,
+              "tp": 19,
+              "fn": 1,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.97,
+              "recall": 1.0,
+              "false_alarm_rate": 0.85,
+              "tp": 20,
+              "fn": 0,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8450000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9125,
+              "recall": 0.95,
+              "false_alarm_rate": 0.6,
+              "tp": 19,
+              "fn": 1,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ],
+      "20": [
+        {
+          "seed": 42,
+          "threshold": 1.7378308653831482,
+          "bank_seconds": 66.48746979981661,
+          "scoring_seconds": 0.729534300044179,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.97,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.85,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9475,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.7437793254852296,
+          "bank_seconds": 66.24071309994906,
+          "scoring_seconds": 0.73107730015181,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9674999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9574999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.6,
+              "tp": 19,
+              "fn": 1,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.97,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8674999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9550000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.35,
+              "tp": 19,
+              "fn": 1,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.7381871402263642,
+          "bank_seconds": 66.74005819996819,
+          "scoring_seconds": 0.7444242000347003,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.5,
+              "tp": 20,
+              "fn": 0,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.96,
+              "recall": 0.95,
+              "false_alarm_rate": 0.55,
+              "tp": 19,
+              "fn": 1,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9925,
+              "recall": 1.0,
+              "false_alarm_rate": 0.5,
+              "tp": 20,
+              "fn": 0,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8475,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9550000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.45,
+              "tp": 19,
+              "fn": 1,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "C_mild": {
+      "10": [
+        {
+          "seed": 42,
+          "threshold": 1.7761965990066528,
+          "bank_seconds": 17.20934850012418,
+          "scoring_seconds": 0.28243969997856766,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.975,
+              "recall": 1.0,
+              "false_alarm_rate": 0.7,
+              "tp": 20,
+              "fn": 0,
+              "fp": 14,
+              "tn": 6,
+              "test_only_false_alarms": {
+                "fp": 14,
+                "n_good": 20,
+                "rate": 0.7
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9500000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.65,
+              "tp": 19,
+              "fn": 1,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.75,
+              "tp": 20,
+              "fn": 0,
+              "fp": 15,
+              "tn": 5,
+              "test_only_false_alarms": {
+                "fp": 15,
+                "n_good": 20,
+                "rate": 0.75
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8425,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9175,
+              "recall": 0.95,
+              "false_alarm_rate": 0.65,
+              "tp": 19,
+              "fn": 1,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.8098182320594787,
+          "bank_seconds": 17.114500199910253,
+          "scoring_seconds": 0.2665267998818308,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9675,
+              "recall": 1.0,
+              "false_alarm_rate": 0.4,
+              "tp": 20,
+              "fn": 0,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9524999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.55,
+              "tp": 19,
+              "fn": 1,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.975,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8575,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9324999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.45,
+              "tp": 19,
+              "fn": 1,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.775446730852127,
+          "bank_seconds": 17.10928579978645,
+          "scoring_seconds": 0.25890780007466674,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.98,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9575,
+              "recall": 0.95,
+              "false_alarm_rate": 0.55,
+              "tp": 19,
+              "fn": 1,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.83,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9175,
+              "recall": 0.95,
+              "false_alarm_rate": 0.6,
+              "tp": 19,
+              "fn": 1,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ],
+      "20": [
+        {
+          "seed": 42,
+          "threshold": 1.7626253962516785,
+          "bank_seconds": 65.90807630016934,
+          "scoring_seconds": 0.7247567999875173,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9925,
+              "recall": 1.0,
+              "false_alarm_rate": 0.25,
+              "tp": 20,
+              "fn": 0,
+              "fp": 5,
+              "tn": 15,
+              "test_only_false_alarms": {
+                "fp": 5,
+                "n_good": 20,
+                "rate": 0.25
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9675,
+              "recall": 0.95,
+              "false_alarm_rate": 0.3,
+              "tp": 19,
+              "fn": 1,
+              "fp": 6,
+              "tn": 14,
+              "test_only_false_alarms": {
+                "fp": 6,
+                "n_good": 20,
+                "rate": 0.3
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.35,
+              "tp": 20,
+              "fn": 0,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8599999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.85,
+              "tp": 20,
+              "fn": 0,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9175,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.7058107078075408,
+          "bank_seconds": 67.0383899002336,
+          "scoring_seconds": 0.7558378998655826,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9775,
+              "recall": 1.0,
+              "false_alarm_rate": 0.5,
+              "tp": 20,
+              "fn": 0,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.97,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8425,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.94,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.7075580179691314,
+          "bank_seconds": 66.28296110010706,
+          "scoring_seconds": 0.7424211000325158,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.975,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9924999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.6,
+              "tp": 20,
+              "fn": 0,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8500000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9249999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.45,
+              "tp": 19,
+              "fn": 1,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "C_wide": {
+      "10": [
+        {
+          "seed": 42,
+          "threshold": 1.886560082435608,
+          "bank_seconds": 16.986132899764925,
+          "scoring_seconds": 0.27761910017579794,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.95,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9349999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9725,
+              "recall": 1.0,
+              "false_alarm_rate": 0.45,
+              "tp": 20,
+              "fn": 0,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.84,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9375,
+              "recall": 0.95,
+              "false_alarm_rate": 0.25,
+              "tp": 19,
+              "fn": 1,
+              "fp": 5,
+              "tn": 15,
+              "test_only_false_alarms": {
+                "fp": 5,
+                "n_good": 20,
+                "rate": 0.25
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.9086772620677948,
+          "bank_seconds": 16.972312399651855,
+          "scoring_seconds": 0.2580011001555249,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.975,
+              "recall": 0.95,
+              "false_alarm_rate": 0.35,
+              "tp": 19,
+              "fn": 1,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.965,
+              "recall": 0.95,
+              "false_alarm_rate": 0.35,
+              "tp": 19,
+              "fn": 1,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.965,
+              "recall": 1.0,
+              "false_alarm_rate": 0.45,
+              "tp": 20,
+              "fn": 0,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8524999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.85,
+              "tp": 19,
+              "fn": 1,
+              "fp": 17,
+              "tn": 3,
+              "test_only_false_alarms": {
+                "fp": 17,
+                "n_good": 20,
+                "rate": 0.85
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9325,
+              "recall": 0.9,
+              "false_alarm_rate": 0.35,
+              "tp": 18,
+              "fn": 2,
+              "fp": 7,
+              "tn": 13,
+              "test_only_false_alarms": {
+                "fp": 7,
+                "n_good": 20,
+                "rate": 0.35
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 8,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.8507870733737946,
+          "bank_seconds": 16.97030549973715,
+          "scoring_seconds": 0.2711841999553144,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9674999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.6,
+              "tp": 19,
+              "fn": 1,
+              "fp": 12,
+              "tn": 8,
+              "test_only_false_alarms": {
+                "fp": 12,
+                "n_good": 20,
+                "rate": 0.6
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9499999999999998,
+              "recall": 0.95,
+              "false_alarm_rate": 0.55,
+              "tp": 19,
+              "fn": 1,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.97,
+              "recall": 1.0,
+              "false_alarm_rate": 0.65,
+              "tp": 20,
+              "fn": 0,
+              "fp": 13,
+              "tn": 7,
+              "test_only_false_alarms": {
+                "fp": 13,
+                "n_good": 20,
+                "rate": 0.65
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8450000000000001,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9125,
+              "recall": 0.95,
+              "false_alarm_rate": 0.5,
+              "tp": 19,
+              "fn": 1,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ],
+      "20": [
+        {
+          "seed": 42,
+          "threshold": 1.7784279704093933,
+          "bank_seconds": 66.48746979981661,
+          "scoring_seconds": 0.729534300044179,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.99,
+              "recall": 1.0,
+              "false_alarm_rate": 0.4,
+              "tp": 20,
+              "fn": 0,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.97,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.995,
+              "recall": 1.0,
+              "false_alarm_rate": 0.5,
+              "tp": 20,
+              "fn": 0,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.85,
+              "recall": 1.0,
+              "false_alarm_rate": 0.95,
+              "tp": 20,
+              "fn": 0,
+              "fp": 19,
+              "tn": 1,
+              "test_only_false_alarms": {
+                "fp": 19,
+                "n_good": 20,
+                "rate": 0.95
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9475,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "threshold": 1.7796636879444123,
+          "bank_seconds": 66.24071309994906,
+          "scoring_seconds": 0.73107730015181,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9674999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.9574999999999999,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.97,
+              "recall": 1.0,
+              "false_alarm_rate": 0.55,
+              "tp": 20,
+              "fn": 0,
+              "fp": 11,
+              "tn": 9,
+              "test_only_false_alarms": {
+                "fp": 11,
+                "n_good": 20,
+                "rate": 0.55
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8674999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.9,
+              "tp": 20,
+              "fn": 0,
+              "fp": 18,
+              "tn": 2,
+              "test_only_false_alarms": {
+                "fp": 18,
+                "n_good": 20,
+                "rate": 0.9
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9550000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.3,
+              "tp": 19,
+              "fn": 1,
+              "fp": 6,
+              "tn": 14,
+              "test_only_false_alarms": {
+                "fp": 6,
+                "n_good": 20,
+                "rate": 0.3
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "threshold": 1.761898046731949,
+          "bank_seconds": 66.74005819996819,
+          "scoring_seconds": 0.7444242000347003,
+          "conditions": {
+            "none": {
+              "image_auroc": 0.9824999999999999,
+              "recall": 1.0,
+              "false_alarm_rate": 0.5,
+              "tp": 20,
+              "fn": 0,
+              "fp": 10,
+              "tn": 10,
+              "test_only_false_alarms": {
+                "fp": 10,
+                "n_good": 20,
+                "rate": 0.5
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "darker": {
+              "image_auroc": 0.96,
+              "recall": 0.95,
+              "false_alarm_rate": 0.45,
+              "tp": 19,
+              "fn": 1,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "brighter": {
+              "image_auroc": 0.9925,
+              "recall": 1.0,
+              "false_alarm_rate": 0.45,
+              "tp": 20,
+              "fn": 0,
+              "fp": 9,
+              "tn": 11,
+              "test_only_false_alarms": {
+                "fp": 9,
+                "n_good": 20,
+                "rate": 0.45
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "blur": {
+              "image_auroc": 0.8475,
+              "recall": 1.0,
+              "false_alarm_rate": 1.0,
+              "tp": 20,
+              "fn": 0,
+              "fp": 20,
+              "tn": 0,
+              "test_only_false_alarms": {
+                "fp": 20,
+                "n_good": 20,
+                "rate": 1.0
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 10,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            },
+            "rotate": {
+              "image_auroc": 0.9550000000000001,
+              "recall": 0.95,
+              "false_alarm_rate": 0.4,
+              "tp": 19,
+              "fn": 1,
+              "fp": 8,
+              "tn": 12,
+              "test_only_false_alarms": {
+                "fp": 8,
+                "n_good": 20,
+                "rate": 0.4
+              },
+              "detections_by_defect_type": {
+                "small": {
+                  "detected": 9,
+                  "total": 10
+                },
+                "big": {
+                  "detected": 10,
+                  "total": 10
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
