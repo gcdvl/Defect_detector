@@ -205,6 +205,7 @@ def update_verdict(
 def add_product_handler(
     name: str,
     files: list[str] | None,
+    changed_copies: bool = False,
     progress=gr.Progress(),
 ):
     if not files:
@@ -218,6 +219,7 @@ def add_product_handler(
             products_root=PRODUCTS_ROOT,
             extractor=extractor,
             progress_cb=lambda frac, desc: progress(frac, desc=desc),
+            changed_copies=bool(changed_copies),
         )
         _ASSETS.pop(meta["name"], None)
         products = available_products()
@@ -225,6 +227,8 @@ def add_product_handler(
             f"Learned product '{meta['name']}' from {meta['photo_count']} photos. "
             f"Deployable threshold: {meta['threshold']:.6f}"
         )
+        if changed_copies:
+            msg += " Learned with changed copies."
         return msg, gr.update(choices=products, value=meta["name"])
     except Exception as exc:
         return f"Error: {exc}", gr.update()
@@ -346,12 +350,20 @@ def build_demo() -> gr.Blocks:
                     file_types=["image"],
                     label="Good (defect-free) photos (minimum 20)",
                 )
+                changed_copies_cb = gr.Checkbox(
+                    value=False,
+                    label="Handle small light and angle changes (slower)",
+                    info=(
+                        "Also learns from slightly rotated, darker and brighter copies of your photos. "
+                        "Takes about 1 minute for 20 photos and 5 minutes for 40."
+                    ),
+                )
                 learn_btn = gr.Button("Learn", variant="primary")
                 learn_status = gr.Textbox(label="Status", interactive=False)
 
                 learn_btn.click(
                     fn=add_product_handler,
-                    inputs=[new_name, new_photos],
+                    inputs=[new_name, new_photos, changed_copies_cb],
                     outputs=[learn_status, category_dd],
                 )
 

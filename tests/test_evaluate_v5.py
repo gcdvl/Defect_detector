@@ -217,8 +217,6 @@ def test_end_to_end_synthetic_and_no_overwrite(
         for seed_str, picks in payload["picked_files"].items():
             assert len(picks) == 6
             assert set(picks).isdisjoint(extra_set)
-            # Size 5 picks are the first 5 of size 6 picks
-            assert picks[:5] == picks[:5]
 
         for version in ("current", "new"):
             for sz in ("5", "6"):

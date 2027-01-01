@@ -6,7 +6,7 @@ import random
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
+from typing import Callable, Sequence
 
 import numpy as np
 import torch
@@ -71,6 +71,7 @@ class LearnResult:
     copy_scores: dict[str, list[float]]
     bank_seconds: float
     scoring_seconds: float
+    heat_min: float = 0.0
 
 
 def load_resized(path: str | Path) -> Image.Image:
@@ -112,8 +113,8 @@ def extract_patches(extractor: PatchCoreExtractor, tensor: torch.Tensor) -> torc
     return feat_map.squeeze(0).permute(1, 2, 0).reshape(h_p * w_p, c).cpu()
 
 
-def score_patches(patches: torch.Tensor, bank: torch.Tensor) -> float:
-    """Compute image anomaly score from (784, 384) patches and memory bank."""
+def heatmap_from_patches(patches: torch.Tensor, bank: torch.Tensor) -> np.ndarray:
+    """Compute smoothed (224, 224) anomaly heatmap from (784, 384) patches and memory bank."""
     min_dists = nearest_patch_distances(patches, bank)
     dist_map = min_dists.view(1, 1, PATCH_GRID_SIZE, PATCH_GRID_SIZE)
     upsampled = (
@@ -122,8 +123,12 @@ def score_patches(patches: torch.Tensor, bank: torch.Tensor) -> float:
         .cpu()
         .numpy()
     )
-    smoothed = gaussian_filter(upsampled, sigma=4.0).astype(np.float32)
-    return float(np.max(smoothed))
+    return gaussian_filter(upsampled, sigma=4.0).astype(np.float32)
+
+
+def score_patches(patches: torch.Tensor, bank: torch.Tensor) -> float:
+    """Compute image anomaly score from (784, 384) patches and memory bank."""
+    return float(np.max(heatmap_from_patches(patches, bank)))
 
 
 def make_folds(n: int) -> list[list[int]]:
@@ -144,6 +149,7 @@ def learn_bank(
     extractor: PatchCoreExtractor,
     bank_copies: tuple[Change, ...] = (),
     score_copies: dict[str, tuple[Change, ...]] | None = None,
+    progress_cb: Callable[[float, str], None] | None = None,
 ) -> LearnResult:
     """Learn a PatchCore memory bank with optional training copies and 5-fold CV scoring."""
     n = len(images256)
@@ -178,12 +184,16 @@ def learn_bank(
                     patch_cache[key] = extract_patches(extractor, to_input(apply_change(img, ch)))
     scoring_seconds += time.perf_counter() - t0
 
+    if progress_cb is not None:
+        progress_cb(0.35, "Extracted features...")
+
     coreset_ratio = CORESET_BASE_RATIO / (1 + len(bank_copies))
     original_scores: list[float] = []
     copy_scores: dict[str, list[float]] = {name: [] for name in score_copies}
+    orig_heat_mins: list[float] = []
 
     # 4. 5-fold CV: keep held-out photos and all their copies out of the fold bank
-    for val_indices in folds:
+    for f_idx, val_indices in enumerate(folds):
         val_set = set(val_indices)
         train_idx = [i for i in range(n) if i not in val_set]
 
@@ -197,13 +207,18 @@ def learn_bank(
 
         t0 = time.perf_counter()
         for vi in val_indices:
-            original_scores.append(score_patches(orig_patches[vi], fold_bank))
+            orig_hm = heatmap_from_patches(orig_patches[vi], fold_bank)
+            original_scores.append(float(np.max(orig_hm)))
+            orig_heat_mins.append(float(np.min(orig_hm)))
             for set_name, changes in score_copies.items():
                 for ch in changes:
                     copy_scores[set_name].append(
                         score_patches(patch_cache[_change_key(vi, ch)], fold_bank)
                     )
         scoring_seconds += time.perf_counter() - t0
+
+        if progress_cb is not None:
+            progress_cb(0.35 + 0.50 * ((f_idx + 1) / N_FOLDS), f"Cross-validation fold {f_idx + 1}/{N_FOLDS}...")
 
     # 5. Final bank from all photos + bank_copies
     t0 = time.perf_counter()
@@ -214,12 +229,16 @@ def learn_bank(
     final_bank = greedy_coreset(all_patches, ratio=coreset_ratio, seed=FOLD_SEED)
     bank_seconds += time.perf_counter() - t0
 
+    if progress_cb is not None:
+        progress_cb(0.98, "Built final memory bank.")
+
     return LearnResult(
         bank=final_bank,
         original_scores=original_scores,
         copy_scores=copy_scores,
         bank_seconds=bank_seconds,
         scoring_seconds=scoring_seconds,
+        heat_min=float(min(orig_heat_mins)),
     )
 
 

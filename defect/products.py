@@ -15,6 +15,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from defect.data import MVTecDataset, Sample
 from defect.metrics import deployable_threshold
 from defect.patchcore import PatchCoreExtractor, greedy_coreset, predict_anomaly
+from defect.robust import COPY_SETS, learn_bank, load_resized, threshold_from
 from scripts.evaluate_patchcore import load_memory_bank
 BUILTIN_CATEGORIES = ("bottle", "carpet", "transistor", "screw", "grid")
 PRODUCTS_ROOT = Path("outputs/products")
@@ -71,6 +72,7 @@ def learn_product(
     products_root: Path = PRODUCTS_ROOT,
     extractor: PatchCoreExtractor | None = None,
     progress_cb: Callable[[float, str], None] | None = None,
+    changed_copies: bool = False,
 ) -> dict[str, object]:
     """Learn a new PatchCore product from >=20 good photos using 5-fold CV (seed 42)."""
     validate_product_name(name, products_root=products_root)
@@ -87,74 +89,116 @@ def learn_product(
         if extractor is None:
             extractor = PatchCoreExtractor(pretrained=True).to("cpu")
         extractor.eval()
-        tensors: list[torch.Tensor] = []
-        per_image_patches: list[torch.Tensor] = []
+
         n_photos = len(paths)
-        seen: set[str] = set()
-        for idx, p in enumerate(paths):
-            if progress_cb is not None:
-                progress_cb(0.05 + 0.35 * (idx / n_photos), f"Extracting features ({idx + 1}/{n_photos})...")
-            digest = hashlib.sha256(p.read_bytes()).hexdigest()
-            if digest in seen:
-                raise ValueError(f"'{p.name}' is a duplicate photo. Remove it and try again.")
-            seen.add(digest)
-            try:
-                t = preprocess_photo(p, image_size=RESIZE_SIZE, crop_size=CROP_SIZE)
-            except UnidentifiedImageError as exc:
-                raise ValueError(f"Cannot read '{p.name}'. Please use JPG or PNG photos.") from exc
-            tensors.append(t)
-            with torch.no_grad():
-                feat_map = extractor(t.unsqueeze(0))  # (1, 384, 28, 28)
-                _, c, h_p, w_p = feat_map.shape
-                patches = feat_map.squeeze(0).permute(1, 2, 0).reshape(h_p * w_p, c).cpu()
-                per_image_patches.append(patches)
-        # 5-fold cross-validation (seed 42) for threshold and heatmap vmin
-        indices = list(range(n_photos))
-        random.Random(SEED).shuffle(indices)
-        folds = [indices[i::N_FOLDS] for i in range(N_FOLDS)]
-        val_scores: list[float] = []
-        fold_mins: list[float] = []
-        for f_idx, val_indices in enumerate(folds):
-            if progress_cb is not None:
-                progress_cb(0.40 + 0.45 * (f_idx / N_FOLDS), f"Cross-validation fold {f_idx + 1}/{N_FOLDS}...")
-            val_set = set(val_indices)
-            train_patches = torch.cat(
-                [per_image_patches[i] for i in range(n_photos) if i not in val_set],
-                dim=0,
+
+        if changed_copies:
+            seen: set[str] = set()
+            images256: list[Image.Image] = []
+            for idx, p in enumerate(paths):
+                if progress_cb is not None:
+                    progress_cb(0.02 + 0.08 * (idx / n_photos), f"Loading photo ({idx + 1}/{n_photos})...")
+                if not p.is_file():
+                    raise FileNotFoundError(f"Missing photo file: {p}")
+                digest = hashlib.sha256(p.read_bytes()).hexdigest()
+                if digest in seen:
+                    raise ValueError(f"'{p.name}' is a duplicate photo. Remove it and try again.")
+                seen.add(digest)
+                try:
+                    images256.append(load_resized(p))
+                except UnidentifiedImageError as exc:
+                    raise ValueError(f"Cannot read '{p.name}'. Please use JPG or PNG photos.") from exc
+
+            result = learn_bank(
+                images256,
+                extractor,
+                bank_copies=COPY_SETS["mild"],
+                score_copies={"mild": COPY_SETS["mild"]},
+                progress_cb=progress_cb,
             )
-            fold_bank = greedy_coreset(train_patches, ratio=CORESET_RATIO, seed=SEED)
-            for vi in val_indices:
-                heatmap, score = predict_anomaly(
-                    extractor,
-                    fold_bank,
-                    tensors[vi],
-                    sigma=4.0,
-                    image_size=CROP_SIZE,
+            threshold = threshold_from(result, "mild")
+            vmin = float(result.heat_min)
+            vmax = float(2.0 * threshold)
+            final_bank = result.bank
+            meta: dict[str, object] = {
+                "name": name,
+                "threshold": threshold,
+                "photo_count": n_photos,
+                "vmin": vmin,
+                "vmax": vmax,
+                "resize": RESIZE_SIZE,
+                "crop": CROP_SIZE,
+                "changed_copies": True,
+            }
+        else:
+            tensors: list[torch.Tensor] = []
+            per_image_patches: list[torch.Tensor] = []
+            seen = set()
+            for idx, p in enumerate(paths):
+                if progress_cb is not None:
+                    progress_cb(0.05 + 0.35 * (idx / n_photos), f"Extracting features ({idx + 1}/{n_photos})...")
+                digest = hashlib.sha256(p.read_bytes()).hexdigest()
+                if digest in seen:
+                    raise ValueError(f"'{p.name}' is a duplicate photo. Remove it and try again.")
+                seen.add(digest)
+                try:
+                    t = preprocess_photo(p, image_size=RESIZE_SIZE, crop_size=CROP_SIZE)
+                except UnidentifiedImageError as exc:
+                    raise ValueError(f"Cannot read '{p.name}'. Please use JPG or PNG photos.") from exc
+                tensors.append(t)
+                with torch.no_grad():
+                    feat_map = extractor(t.unsqueeze(0))  # (1, 384, 28, 28)
+                    _, c, h_p, w_p = feat_map.shape
+                    patches = feat_map.squeeze(0).permute(1, 2, 0).reshape(h_p * w_p, c).cpu()
+                    per_image_patches.append(patches)
+            # 5-fold cross-validation (seed 42) for threshold and heatmap vmin
+            indices = list(range(n_photos))
+            random.Random(SEED).shuffle(indices)
+            folds = [indices[i::N_FOLDS] for i in range(N_FOLDS)]
+            val_scores: list[float] = []
+            fold_mins: list[float] = []
+            for f_idx, val_indices in enumerate(folds):
+                if progress_cb is not None:
+                    progress_cb(0.40 + 0.45 * (f_idx / N_FOLDS), f"Cross-validation fold {f_idx + 1}/{N_FOLDS}...")
+                val_set = set(val_indices)
+                train_patches = torch.cat(
+                    [per_image_patches[i] for i in range(n_photos) if i not in val_set],
+                    dim=0,
                 )
-                val_scores.append(score)
-                fold_mins.append(float(np.min(heatmap)))
-        threshold = deployable_threshold(val_scores)
-        vmin = float(min(fold_mins))
-        vmax = float(2.0 * threshold)
-        if progress_cb is not None:
-            progress_cb(0.88, "Building final memory bank...")
-        all_patches = torch.cat(per_image_patches, dim=0)
-        final_bank = greedy_coreset(all_patches, ratio=CORESET_RATIO, seed=SEED)
+                fold_bank = greedy_coreset(train_patches, ratio=CORESET_RATIO, seed=SEED)
+                for vi in val_indices:
+                    heatmap, score = predict_anomaly(
+                        extractor,
+                        fold_bank,
+                        tensors[vi],
+                        sigma=4.0,
+                        image_size=CROP_SIZE,
+                    )
+                    val_scores.append(score)
+                    fold_mins.append(float(np.min(heatmap)))
+            threshold = deployable_threshold(val_scores)
+            vmin = float(min(fold_mins))
+            vmax = float(2.0 * threshold)
+            if progress_cb is not None:
+                progress_cb(0.88, "Building final memory bank...")
+            all_patches = torch.cat(per_image_patches, dim=0)
+            final_bank = greedy_coreset(all_patches, ratio=CORESET_RATIO, seed=SEED)
+            meta = {
+                "name": name,
+                "threshold": threshold,
+                "photo_count": n_photos,
+                "vmin": vmin,
+                "vmax": vmax,
+                "resize": RESIZE_SIZE,
+                "crop": CROP_SIZE,
+            }
+
         bank_path = tmp_dir / "memory_bank.pt"
         meta_path = tmp_dir / "meta.json"
         torch.save(
             {"memory_bank": final_bank, "resize": RESIZE_SIZE, "crop": CROP_SIZE},
             bank_path,
         )
-        meta = {
-            "name": name,
-            "threshold": threshold,
-            "photo_count": n_photos,
-            "vmin": vmin,
-            "vmax": vmax,
-            "resize": RESIZE_SIZE,
-            "crop": CROP_SIZE,
-        }
         meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
         if target_dir.exists():
             raise ValueError(f"Product '{name}' already exists.")

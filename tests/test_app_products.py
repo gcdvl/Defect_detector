@@ -40,3 +40,14 @@ def test_learned_product_appears_and_works(tmp_path: Path, monkeypatch: pytest.M
     assert overlay.size == (224, 224)
     assert verdict == ("DEFECT" if score > threshold else "OK")
     assert category == "new_part"
+
+    message_cc, update_cc = demo_app.add_product_handler(
+        "new_part_cc",
+        photos,
+        changed_copies=True,
+        progress=lambda *a, **k: None,
+    )
+    assert message_cc.startswith("Learned")
+    assert "Learned with changed copies." in message_cc
+    assert update_cc["value"] == "new_part_cc"
+    assert "new_part_cc" in demo_app.refresh_products()["choices"]

@@ -20,6 +20,7 @@ from defect.robust import (
     LearnResult,
     apply_change,
     extract_patches,
+    heatmap_from_patches,
     learn_bank,
     load_resized,
     score_patches,
@@ -71,7 +72,9 @@ def test_score_patches_equals_predict_anomaly() -> None:
     patches = extract_patches(extractor, img_tensor)
     assert patches.shape == (784, 384)
     _, expected_score = predict_anomaly(extractor, bank, img_tensor, sigma=4.0, image_size=224)
+    hm = heatmap_from_patches(patches, bank)
     actual_score = score_patches(patches, bank)
+    assert actual_score == pytest.approx(float(np.max(hm)), abs=1e-7)
     assert actual_score == pytest.approx(expected_score, abs=1e-6)
 
 
