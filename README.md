@@ -14,8 +14,9 @@ Upload about 40 good photos of a product, and the app learns what "good" looks l
 | [v2](#v2-does-a-larger-input-help) | Does a larger input help? | Rule met, but the gain is uncertain |
 | [v3](#v3-can-it-learn-a-new-product-from-40-photos) | Can it learn a new product from 40 photos? | Yes: 95.4% of defects found, 1.0% false alarms |
 | [v4](#v4-does-it-work-on-my-own-phone-photos) | Does it work on my own phone photos? | Failed by one: 20/20 defects found, but 5/20 false alarms (limit 4) |
+| [v5](#v5-does-it-cope-with-changed-conditions-and-fewer-photos) | Can it cope with small light, focus and angle changes? | Yes: false alarms fell from 27.6% to 15.3% on capsule. Learning from fewer photos did not work |
 
-The rules for each test were committed before it was run, and nothing was tuned on test photos.
+The rules for each test were committed before it was run, and nothing was tuned on that test's photos. v5 was designed on products from earlier tests, then tested on two new ones.
 
 ## Who Is This For?
 
@@ -95,6 +96,30 @@ The rules were committed in [EVALUATION_PLAN_V4.md](EVALUATION_PLAN_V4.md) befor
 
 Full report: [results/phone/REPORT_V4.md](results/phone/REPORT_V4.md).
 
+## v5: Does It Cope With Changed Conditions and Fewer Photos?
+
+The fix tested here: also learn from slightly changed copies of each good photo (rotated 3 degrees each way, darker, brighter). The memory bank keeps the same size, and a photo and its copies always stay in the same cross-validation fold.
+
+Seven versions were compared on products from earlier tests, and one was chosen by a rule fixed beforehand. [EVALUATION_PLAN_V5.md](EVALUATION_PLAN_V5.md) was then committed before the final test on two new products, `capsule` and `metal_nut`. Each test photo was checked as it is, and also darker, brighter, slightly blurred and rotated by 5 degrees. Learning used 20 photos, repeated with 5 random picks.
+
+| Metric (mean of 5 picks) | Product | Without copies | With copies |
+|---|---|---:|---:|
+| False alarms, changed photos | capsule | 27.6% | **15.3%** |
+| False alarms, changed photos | metal_nut | 5.6% | 4.5% |
+| Defects found, unchanged photos | capsule | 60.9% | 65.1% |
+| Defects found, unchanged photos | metal_nut | 94.4% | 95.1% |
+| Image AUROC, unchanged photos | capsule | 0.8831 | 0.8904 |
+| Image AUROC, unchanged photos | metal_nut | 0.9854 | 0.9876 |
+
+- **Verdict: PASS.** All four parts of the rule were met.
+- **Where it helps:** mostly brighter capsule photos, where false alarms fell from 61.2% to 25.3%. Metal nuts already lie at random angles, so there was little to gain.
+- **It depends on the photos:** 3 of the 5 capsule picks improved by 18 to 24 points. The other 2 started below 5% and barely changed.
+- **Fewer photos: no.** No count (10, 20 or 40) met the limits on both products. Metal nut passed from 10 photos, but capsule found only 67.9% of defects even with 40 (limit 80%). The app minimum stays at 20.
+- **Cost:** learning takes about 73 s instead of 12 s for 20 photos, and about 5 minutes instead of 1 for 40.
+- **Limit:** the changes are made by software, so this does not prove that it handles real changes in light or camera position. It does not change the v4 result: in practice runs, good biscuits still caused many false alarms.
+
+Full report: [results/v5/REPORT_V5.md](results/v5/REPORT_V5.md), with more tables in [EXTRA_TABLES.md](results/v5/EXTRA_TABLES.md). Practice runs: [results/v5_practice/REPORT_PRACTICE.md](results/v5_practice/REPORT_PRACTICE.md).
+
 ## Examples
 
 ![PatchCore bottle detection example](docs/example-detected.png)
@@ -107,7 +132,7 @@ Full report: [results/phone/REPORT_V4.md](results/phone/REPORT_V4.md).
 
 ![Local Gradio demo screenshot](docs/demo.png)
 
-A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the heatmap, score and verdict. **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
+A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the heatmap, score and verdict. **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. Tick "Handle small light and angle changes" to use the v5 method, which is slower and off by default. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
 
 After the [setup](#setup-and-reproduce), start the demo in PowerShell (opens at `http://127.0.0.1:7860`). "Add a product" works straight away. The built-in products appear only after you run their PatchCore train and evaluate steps, because the memory banks are not in the repo.
 
@@ -181,10 +206,16 @@ python scripts/evaluate_new_product.py
 
 **v4.** Run with `python scripts/evaluate_phone_photos.py`. The biscuit photos are not in the repo, so this needs your own photos in the folders described in the script.
 
+**v5.** Add `capsule` and `metal_nut` to `data/mvtec/`. The script refuses to overwrite results, so move `results/v5` and `outputs/v5` away first. It takes about 1.5 hours on a laptop CPU:
+
+```powershell
+python scripts/evaluate_v5.py
+```
+
 ## Project Layout
 
 - `app.py`: Gradio demo with "Check a photo" and "Add a product"
-- `defect/`: data loading, metrics, autoencoder, PatchCore, and `products.py` (learning a new product)
+- `defect/`: data loading, metrics, autoencoder, PatchCore, `products.py` (learning a new product) and `robust.py` (learning from changed copies)
 - `scripts/`: training, evaluation, heatmaps and reports
 - `tests/`: unit tests, run on every push with GitHub Actions
 - `EVALUATION_PLAN*.md`: the rules for each test, committed before it was run
@@ -198,6 +229,7 @@ python scripts/evaluate_new_product.py
 - **Simplified PatchCore**: Uses frozen ResNet-18 features and a 10% coreset without neighborhood score reweighting.
 - **Small test counts and resolution**: Test sets have 20–60 good and 40–89 defect images per category, and inputs are resized to 256x256 and center-cropped to 224x224.
 - **Learning photos must all be good**: Even one defective photo in "Add a product" can teach the app that the defect is normal, so it may miss similar defects.
+- **40 photos may not be enough**: On `capsule`, only about two thirds of defects were found even after learning from 40 photos.
 - **Sensitive to the photo setup**: Crumbs, specks, or a change in distance, angle or light can cause false alarms. Use a fixed phone and a clean background.
 
 ## Dataset Credit
