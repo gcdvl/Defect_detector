@@ -17,6 +17,14 @@ Upload about 40 good photos of a product, and the app learns what "good" looks l
 
 The rules for each test were committed before it was run, and nothing was tuned on test photos.
 
+## Who Is This For?
+
+Someone who checks the same item again and again, such as a small factory or packing unit. Photographing about 40 good items takes a few minutes, and no defective ones are needed.
+
+- **Good fit:** rigid items that look nearly the same each time, photographed with a fixed camera.
+- **Poor fit:** one-off items, soft items that change shape (such as bags), or random customer photos.
+- **One side at a time:** the app sees only what is in the photo. To check every side, add each side as its own product.
+
 ## Results
 
 Trained on good images only, on `bottle`, `carpet` and `transistor`. PatchCore meets all three criteria in [EVALUATION_PLAN.md](EVALUATION_PLAN.md), with at most 0.1111 s median CPU inference time.
