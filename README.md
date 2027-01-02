@@ -132,7 +132,7 @@ Full report: [results/v5/REPORT_V5.md](results/v5/REPORT_V5.md), with more table
 
 ![Local Gradio demo screenshot](docs/demo.png)
 
-A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the heatmap, score and verdict. **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. Tick "Handle small light and angle changes" to use the v5 method, which is slower and off by default. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
+A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the verdict, the score and a red spot where the photo looks different (the full heatmap is one tick away) **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. Tick "Handle small light and angle changes" to use the v5 method, which is slower and off by default. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
 
 After the [setup](#setup-and-reproduce), start the demo in PowerShell (opens at `http://127.0.0.1:7860`). "Add a product" works straight away. The built-in products appear only after you run their PatchCore train and evaluate steps, because the memory banks are not in the repo.
 
