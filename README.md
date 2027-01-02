@@ -4,9 +4,9 @@
 
 Upload about 40 good photos of a product, and the app learns what "good" looks like. It then checks new photos: **OK** or **DEFECT**, with a heatmap showing where. It never needs photos of defects to learn, and it runs on a laptop CPU.
 
-![Demo: the app learns a biscuit from 30 photos, then finds a chipped one](docs/demo.gif)
+![Demo: the app learns a metal nut from 40 photos, then finds a damaged one](docs/demo.gif)
 
-*Learning a new product from 30 phone photos, then checking two new ones. The waiting time is shortened. These are two clear examples; see [v4](#v4-does-it-work-on-my-own-phone-photos) for all 40 test photos, including 5 false alarms.*
+*Learning a new product from 40 good photos, then checking a damaged one. The waiting time is cut. This is one clear example: in the [v5](#v5-does-it-cope-with-changed-conditions-and-fewer-photos) tests with 40 photos, the app found 96.8% of metal nut defects, with 6.1% false alarms.*
 
 | Test | Question | Outcome |
 |---|---|---|
@@ -132,7 +132,7 @@ Full report: [results/v5/REPORT_V5.md](results/v5/REPORT_V5.md), with more table
 
 ![Local Gradio demo screenshot](docs/demo.png)
 
-A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the verdict, the score and a red spot where the photo looks different (the full heatmap is one tick away) **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. Tick "Handle small light and angle changes" to use the v5 method, which is slower and off by default. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
+A local Gradio page with two tabs. **Check a photo:** pick a product, upload a photo, and see the verdict, the score and a red spot where the photo looks different (the full heatmap is one tick away). **Add a product:** upload at least 20 good photos (about 40 is better) and the app learns a new product. Tick "Handle small light and angle changes" to use the v5 method, which is slower and off by default. The slider changes only the live verdict, not the reported results. New photos must look like the learning photos: same angle, distance, light and background.
 
 After the [setup](#setup-and-reproduce), start the demo in PowerShell (opens at `http://127.0.0.1:7860`). "Add a product" works straight away. The built-in products appear only after you run their PatchCore train and evaluate steps, because the memory banks are not in the repo.
 
